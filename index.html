@@ -1097,6 +1097,9 @@
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .font-semibold { font-weight: 600; }
     .font-medium { font-weight: 500; }
+    .font-bold { font-weight: 700; }
+    
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
     
     .grid { display: grid; }
     .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
@@ -2403,14 +2406,26 @@ Equipe Voomp Store</textarea>
         
         <div class="big-number-card">
           <div class="big-number-card-header">
-            <span class="big-number-card-title">Mensagens Enviadas</span>
+            <div class="flex items-center gap-2">
+              <i data-lucide="message-square" style="width: 16px; height: 16px; color: var(--gray-500);"></i>
+              <span class="big-number-card-title">Mensagens</span>
+            </div>
             <div class="tooltip-wrapper">
-              <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
-              <div class="tooltip-content">WhatsApp + E-mail</div>
+              <i data-lucide="help-circle" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
+              <div class="tooltip-content">Total de mensagens enviadas e entregues</div>
             </div>
           </div>
-          <div class="big-number-card-value info">342</div>
-          <div class="big-number-card-subtitle">198 WhatsApp, 144 E-mail</div>
+          <div class="flex items-end gap-3 mt-2">
+            <div class="text-center">
+              <div class="text-2xl font-bold text-foreground">342</div>
+              <div class="text-xs text-muted-foreground">Enviadas</div>
+            </div>
+            <div class="separator-vertical" style="height: 32px;"></div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-foreground">328</div>
+              <div class="text-xs text-muted-foreground">Entregues</div>
+            </div>
+          </div>
         </div>
         
         <div class="big-number-card">
@@ -2582,10 +2597,22 @@ Equipe Voomp Store</textarea>
         
         <div class="big-number-card">
           <div class="big-number-card-header">
-            <span class="big-number-card-title">Mensagens Enviadas</span>
+            <div class="flex items-center gap-2">
+              <i data-lucide="message-square" style="width: 16px; height: 16px; color: var(--gray-500);"></i>
+              <span class="big-number-card-title">Mensagens</span>
+            </div>
           </div>
-          <div class="big-number-card-value info">156</div>
-          <div class="big-number-card-subtitle">Este mês</div>
+          <div class="flex items-end gap-3 mt-2">
+            <div class="text-center">
+              <div class="text-2xl font-bold text-foreground">156</div>
+              <div class="text-xs text-muted-foreground">Enviadas</div>
+            </div>
+            <div class="separator-vertical" style="height: 32px;"></div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-foreground">149</div>
+              <div class="text-xs text-muted-foreground">Entregues</div>
+            </div>
+          </div>
         </div>
         
         <div class="big-number-card">
