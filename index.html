@@ -5,29 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recuperação de Carrinho - Voomp Creators Admin</title>
   
-  <!-- Inter Font -->
+  <!-- Inter + Montserrat Fonts (Dscola DS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   
   <style>
     /* ============================================
-       VOOMP FACELIFT DESIGN SYSTEM - CSS TOKENS
-       Baseado em: src/styles/globals.css
+       DSCOLA DESIGN SYSTEM - CSS TOKENS
+       Baseado em: docs/dscola-design-system.md
+       Versão: @ds-cola/react@^0.12.0
        ============================================ */
     
     :root {
-      /* Radius */
-      --radius: 0.5rem;
-      --radius-sm: 0.25rem;
-      --radius-md: calc(var(--radius) - 2px);
-      --radius-lg: 0.75rem;
-      --radius-xl: 1rem;
+      /* Radius (Dscola) */
+      --radius: 0.5rem;          /* 8px */
+      --radius-sm: 0.25rem;      /* 4px */
+      --radius-md: calc(var(--radius) - 2px); /* ~6px */
+      --radius-lg: 0.75rem;      /* 12px */
+      --radius-xl: 1rem;         /* 16px */
       
-      /* Colors - Light Mode */
+      /* Colors - Light Mode (OKLCH do Dscola) */
       --color-background: oklch(98.5% 0 0);
       --color-foreground: oklch(0.145 0 0);
       --color-card: oklch(1 0 0);
@@ -39,18 +40,27 @@
       --color-secondary-foreground: oklch(0.205 0 0);
       --color-muted: oklch(0.97 0 0);
       --color-muted-foreground: oklch(0.556 0 0);
+      --color-accent: oklch(0.97 0 0);
+      --color-accent-foreground: oklch(0.205 0 0);
       --color-destructive: oklch(0.577 0.245 27.325);
+      --color-destructive-foreground: oklch(0.985 0 0);
       --color-border: oklch(0.922 0 0);
       --color-input: oklch(87% 0 0);
       --color-ring: oklch(0.7 0.1867 47.6);
       
-      /* Orange Scale */
+      /* Orange Scale (Dscola - Cor Principal da Marca) */
       --color-orange-50: oklch(97% 0.05 56.25);
       --color-orange-100: oklch(94% 0.08 56.25);
-      --color-orange-500: oklch(74.128% 0.18082 56.25);
+      --color-orange-200: oklch(88% 0.12 56.25);
+      --color-orange-300: oklch(82% 0.15 56.25);
+      --color-orange-400: oklch(78% 0.17 56.25);
+      --color-orange-500: oklch(74.128% 0.18082 56.25); /* Cor principal */
       --color-orange-600: oklch(68% 0.17 56.25);
+      --color-orange-700: oklch(58% 0.15 56.25);
+      --color-orange-800: oklch(48% 0.12 56.25);
+      --color-orange-900: oklch(38% 0.09 56.25);
       
-      /* Gray Scale (Tailwind) */
+      /* Gray Scale (Tailwind - usado no Dscola) */
       --gray-50: #f9fafb;
       --gray-100: #f3f4f6;
       --gray-200: #e5e7eb;
@@ -62,15 +72,43 @@
       --gray-800: #1f2937;
       --gray-900: #111827;
       
-      /* Semantic Colors */
-      --success: #10b981;
-      --success-bg: #d1fae5;
-      --warning: #f59e0b;
-      --warning-bg: #fef3c7;
-      --error: #ef4444;
-      --error-bg: #fee2e2;
-      --info: #3b82f6;
+      /* Cores de Feedback (HEX do Dscola) */
+      --success-bg: #EAFAED;
+      --success-solid: #1A6626;
+      --success-text: #14521F;
+      --success-soft-bg: #EAF7EE;
+      --success-soft-text: #1E7A2E;
+      
+      --warning-bg: #FBF4D0;
+      --warning-solid: #FEA066;
+      --warning-text: #2E2705;
+      --warning-soft-bg: #FFF4E8;
+      --warning-soft-text: #F97316;
+      
+      --error-bg: #F9DFDC;
+      --error-solid: #A42B23;
+      --error-text: #541612;
+      --error-soft-bg: #FCECEC;
+      --error-soft-text: #D92D20;
+      
       --info-bg: #dbeafe;
+      --info-text: #1e40af;
+      
+      --neutral-bg: #F1F0F4;
+      --neutral-text: #2A2044;
+      
+      /* Cores de Status (Badges - Dscola) */
+      --status-approved: #1A6626;
+      --status-cancelled: #A42B23;
+      --status-pending: #FEA066;
+      --status-analyzing: #8A750F;
+      --status-awaiting: #574583;
+      --status-pending-signature: #C4780E;
+      --status-blocked: #6B0F0F;
+      
+      /* Sombras (Dscola) */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-sidebar: -2px 2px 8px rgba(0, 0, 0, 0.2);
     }
     
     * {
@@ -80,10 +118,16 @@
     }
     
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--gray-50);
-      color: var(--gray-900);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--color-background);
+      color: var(--color-foreground);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    .font-montserrat {
+      font-family: 'Montserrat', sans-serif;
     }
     
     /* ============================================
@@ -103,34 +147,43 @@
       margin-bottom: 24px;
     }
     
-    .page-title {
+    /* TitleSection (Dscola) */
+    .title-section {
+      margin-bottom: 24px;
+    }
+    
+    .title-section-title {
       font-size: 1.5rem;
       font-weight: 600;
-      color: var(--gray-900);
+      color: var(--color-foreground);
+      letter-spacing: -0.025em;
       margin-bottom: 4px;
     }
     
-    .page-description {
+    .title-section-description {
       font-size: 0.875rem;
-      color: var(--gray-500);
+      color: var(--color-muted-foreground);
     }
     
     /* ============================================
-       TYPOGRAPHY (src/components/atoms/Typography)
+       TYPOGRAPHY (Dscola)
        ============================================ */
     
-    .heading1 { font-size: 3rem; font-weight: 800; letter-spacing: -0.025em; }
-    .heading2 { font-size: 1.875rem; font-weight: 600; letter-spacing: -0.025em; }
-    .heading3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; }
-    .heading4 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; }
-    .text-paragraph { font-size: 1rem; line-height: 1.75; }
+    .heading1 { font-size: 3rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+    .heading2 { font-size: 1.875rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+    .heading3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+    .heading4 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+    .text-paragraph { font-size: 1rem; line-height: 1.75; font-weight: 400; }
+    .text-lead { font-size: 1rem; line-height: 1.75; color: var(--color-muted-foreground); }
+    .text-large { font-size: 1.125rem; font-weight: 600; }
     .text-small { font-size: 0.875rem; font-weight: 500; }
-    .text-muted { font-size: 0.875rem; color: var(--gray-500); }
+    .text-muted { font-size: 0.875rem; color: var(--color-muted-foreground); }
     .text-xs { font-size: 0.75rem; }
     
     /* ============================================
-       BUTTON (src/components/atoms/Button)
-       Variants: default, outline, ghost, link
+       BUTTON (Dscola - variants)
+       default, secondary, destructive, outline, 
+       outline-accent, outline-gray, ghost, link
        ============================================ */
     
     .btn {
@@ -144,9 +197,15 @@
       border-radius: var(--radius-md);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease-in-out;
       text-decoration: none;
       white-space: nowrap;
+      font-family: inherit;
+    }
+    
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--color-ring);
     }
     
     .btn:disabled {
@@ -154,57 +213,105 @@
       cursor: not-allowed;
     }
     
-    .btn-primary {
-      background-color: var(--color-orange-500);
-      color: white;
-      border-color: var(--color-orange-500);
+    /* default = primary orange (Dscola) */
+    .btn-default, .btn-primary {
+      background-color: var(--color-primary-orange);
+      color: var(--color-foreground);
+      border-color: var(--color-primary-orange);
     }
     
-    .btn-primary:hover:not(:disabled) {
+    .btn-default:hover:not(:disabled), .btn-primary:hover:not(:disabled) {
       background-color: var(--color-orange-600);
       border-color: var(--color-orange-600);
     }
     
+    /* secondary */
+    .btn-secondary {
+      background-color: var(--color-secondary);
+      color: var(--color-secondary-foreground);
+      border-color: var(--color-secondary);
+    }
+    
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--gray-200);
+    }
+    
+    /* destructive */
+    .btn-destructive {
+      background-color: var(--color-destructive);
+      color: white;
+      border-color: var(--color-destructive);
+    }
+    
+    .btn-destructive:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+    
+    /* outline (orange border) */
     .btn-outline {
-      background-color: white;
-      color: var(--gray-700);
-      border-color: var(--gray-300);
+      background-color: transparent;
+      color: var(--color-orange-500);
+      border-color: var(--color-orange-500);
     }
     
     .btn-outline:hover:not(:disabled) {
+      background-color: var(--color-orange-50);
+    }
+    
+    /* outline-accent (same as outline) */
+    .btn-outline-accent {
+      background-color: transparent;
+      color: var(--color-orange-500);
+      border-color: var(--color-orange-500);
+    }
+    
+    .btn-outline-accent:hover:not(:disabled) {
+      background-color: var(--color-orange-50);
+    }
+    
+    /* outline-gray (Dscola - para Voltar, Fechar) */
+    .btn-outline-gray {
+      background-color: transparent;
+      color: var(--gray-900);
+      border-color: var(--gray-300);
+    }
+    
+    .btn-outline-gray:hover:not(:disabled) {
       background-color: var(--gray-50);
     }
     
+    /* ghost */
     .btn-ghost {
       background-color: transparent;
       color: var(--gray-700);
+      border-color: transparent;
     }
     
     .btn-ghost:hover:not(:disabled) {
-      background-color: var(--gray-100);
+      background-color: var(--color-accent);
     }
     
+    /* link */
     .btn-link {
       background-color: transparent;
-      color: var(--color-orange-500);
+      color: var(--color-primary-orange);
+      border-color: transparent;
       padding: 0;
+      text-underline-offset: 2px;
     }
     
     .btn-link:hover:not(:disabled) {
       text-decoration: underline;
     }
     
-    .btn-destructive {
-      background-color: var(--error);
-      color: white;
-      border-color: var(--error);
-    }
-    
+    /* Button sizes */
     .btn-sm { padding: 6px 12px; font-size: 0.75rem; }
     .btn-lg { padding: 12px 24px; font-size: 1rem; }
+    .btn-icon { padding: 10px; width: 40px; height: 40px; }
     
     /* ============================================
-       INPUT (src/components/atoms/Input)
+       INPUT / TEXTFIELD (Dscola)
+       Height: h-10 (40px)
        ============================================ */
     
     .input-wrapper {
@@ -217,15 +324,17 @@
       font-size: 0.875rem;
       font-weight: 500;
       color: var(--gray-700);
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
     
     .input-label .required {
-      color: var(--error);
-      margin-left: 2px;
+      color: var(--error-solid);
     }
     
     .input {
-      height: 40px;
+      height: 40px; /* h-10 Dscola */
       padding: 0 12px;
       font-size: 0.875rem;
       background-color: white;
@@ -234,11 +343,13 @@
       outline: none;
       transition: all 0.2s;
       width: 100%;
+      font-family: inherit;
+      box-shadow: none;
     }
     
     .input:focus {
-      border-color: var(--color-orange-500);
-      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+      border-color: var(--color-ring);
+      box-shadow: 0 0 0 3px rgba(var(--color-ring), 0.5);
     }
     
     .input::placeholder {
@@ -256,16 +367,43 @@
     }
     
     .input-error {
-      border-color: var(--error);
+      border-color: var(--error-solid) !important;
+    }
+    
+    .input-error:focus {
+      box-shadow: none;
     }
     
     .input-error-text {
       font-size: 0.75rem;
-      color: var(--error);
+      color: var(--error-solid);
     }
     
     /* ============================================
-       SELECT (src/components/atoms/Select)
+       TEXTAREA (Dscola)
+       ============================================ */
+    
+    .textarea {
+      min-height: 100px;
+      padding: 12px;
+      font-size: 0.875rem;
+      background-color: white;
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: all 0.2s;
+      width: 100%;
+      font-family: inherit;
+      resize: vertical;
+    }
+    
+    .textarea:focus {
+      border-color: var(--color-ring);
+      box-shadow: 0 0 0 3px rgba(var(--color-ring), 0.5);
+    }
+    
+    /* ============================================
+       SELECT (Dscola)
        ============================================ */
     
     .select {
@@ -283,15 +421,58 @@
       background-position: right 12px center;
       width: 100%;
       transition: all 0.2s;
+      font-family: inherit;
     }
     
     .select:focus {
-      border-color: var(--color-orange-500);
-      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+      border-color: var(--color-ring);
+      box-shadow: 0 0 0 3px rgba(var(--color-ring), 0.5);
     }
     
     /* ============================================
-       SWITCH (src/components/atoms/Switch)
+       CHECKBOX (Dscola)
+       Checked: bg-orange-500, border-orange-500
+       ============================================ */
+    
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--gray-300);
+      border-radius: 4px; /* rounded-[4px] Dscola */
+      background-color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    
+    .checkbox[data-checked="true"] {
+      background-color: var(--color-orange-500);
+      border-color: var(--color-orange-500);
+    }
+    
+    .checkbox[data-checked="true"] svg {
+      color: white;
+    }
+    
+    .checkbox svg {
+      width: 14px;
+      height: 14px;
+      color: transparent;
+    }
+    
+    /* ============================================
+       SWITCH (Dscola)
+       Checked: bg-orange-500
        ============================================ */
     
     .switch {
@@ -332,58 +513,102 @@
     }
     
     /* ============================================
-       BADGE (src/components/atoms/Badge)
+       BADGE (Dscola - Cores de Status)
        ============================================ */
     
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      padding: 6px 8px;
       font-size: 0.75rem;
       font-weight: 500;
       border-radius: 9999px;
       white-space: nowrap;
     }
     
-    .badge-success {
-      background-color: var(--success-bg);
-      color: #065f46;
-    }
-    
-    .badge-warning {
-      background-color: var(--warning-bg);
-      color: #92400e;
-    }
-    
-    .badge-error {
-      background-color: var(--error-bg);
-      color: #991b1b;
-    }
-    
-    .badge-info {
-      background-color: var(--info-bg);
-      color: #1e40af;
-    }
-    
+    /* Variantes Dscola */
     .badge-default {
       background-color: var(--gray-100);
       color: var(--gray-700);
     }
     
-    .badge-orange {
-      background-color: var(--color-orange-100);
-      color: var(--color-orange-600);
+    .badge-primary {
+      background-color: var(--color-orange-50);
+      color: var(--color-orange-500);
+    }
+    
+    .badge-secondary {
+      background-color: var(--color-secondary);
+      color: var(--color-secondary-foreground);
+    }
+    
+    .badge-success {
+      background-color: var(--status-approved);
+      color: white;
+    }
+    
+    .badge-error {
+      background-color: var(--status-cancelled);
+      color: white;
+    }
+    
+    .badge-warning {
+      background-color: var(--status-pending);
+      color: black;
+    }
+    
+    .badge-success-soft {
+      background-color: var(--success-soft-bg);
+      color: var(--success-soft-text);
+    }
+    
+    .badge-error-soft {
+      background-color: var(--error-soft-bg);
+      color: var(--error-soft-text);
+    }
+    
+    .badge-warning-soft {
+      background-color: var(--warning-soft-bg);
+      color: var(--warning-soft-text);
+    }
+    
+    .badge-analyzing {
+      background-color: var(--status-analyzing);
+      color: white;
+    }
+    
+    .badge-awaiting {
+      background-color: var(--status-awaiting);
+      color: white;
+    }
+    
+    .badge-pending-signature {
+      background-color: var(--status-pending-signature);
+      color: white;
+    }
+    
+    .badge-blocked {
+      background-color: var(--status-blocked);
+      color: white;
     }
     
     /* ============================================
-       CARD / BOX
+       BOX / CARD (Dscola)
        ============================================ */
+    
+    .box {
+      background-color: white;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
     
     .card {
       background-color: white;
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--color-border);
       border-radius: var(--radius-lg);
       padding: 24px;
+      box-shadow: var(--shadow-sm);
     }
     
     .card-header {
@@ -396,20 +621,78 @@
     .card-title {
       font-size: 1rem;
       font-weight: 600;
-      color: var(--gray-900);
+      color: var(--color-foreground);
     }
     
     /* ============================================
-       BIGNUMBERCARD (src/components/molecules/BigNumberCard)
+       ALERTMESSAGE (Dscola)
+       Variants: warning, success, info, danger, neutral
+       ============================================ */
+    
+    .alert-message {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+    }
+    
+    .alert-message-warning {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+    }
+    
+    .alert-message-success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+    
+    .alert-message-info {
+      background-color: var(--info-bg);
+      color: var(--info-text);
+    }
+    
+    .alert-message-danger {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+    }
+    
+    .alert-message-neutral {
+      background-color: var(--neutral-bg);
+      color: var(--neutral-text);
+    }
+    
+    .alert-message-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+    
+    .alert-message-content {
+      flex: 1;
+    }
+    
+    .alert-message-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 4px;
+    }
+    
+    .alert-message-description {
+      font-size: 0.875rem;
+    }
+    
+    /* ============================================
+       BIGNUMBERCARD (Dscola)
        ============================================ */
     
     .big-number-card {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
       padding: 16px;
       background-color: white;
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
     }
     
@@ -431,13 +714,14 @@
       color: var(--color-orange-500);
     }
     
-    .big-number-card-value.error { color: var(--error); }
-    .big-number-card-value.success { color: var(--success); }
-    .big-number-card-value.info { color: var(--info); }
+    .big-number-card-value.error { color: var(--error-soft-text); }
+    .big-number-card-value.success { color: var(--success-soft-text); }
+    .big-number-card-value.warning { color: var(--warning-soft-text); }
+    .big-number-card-value.info { color: #3b82f6; }
     
     .big-number-card-subtitle {
       font-size: 0.75rem;
-      color: var(--gray-500);
+      color: var(--color-muted-foreground);
     }
     
     .big-number-card-icon {
@@ -446,13 +730,14 @@
     }
     
     /* ============================================
-       EMPTYCARD (src/components/molecules/EmptyCard)
+       EMPTYCARD (Dscola)
+       border-dashed
        ============================================ */
     
     .empty-card {
-      border: 1px dashed var(--gray-300);
+      border: 1px dashed var(--color-border);
       border-radius: var(--radius-md);
-      min-height: 300px;
+      min-height: 160px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -463,33 +748,35 @@
     }
     
     .empty-card-icon {
-      width: 64px;
-      height: 64px;
-      margin-bottom: 24px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
       color: var(--gray-300);
     }
     
     .empty-card-title {
-      font-size: 1.25rem;
+      font-size: 1rem;
       font-weight: 600;
-      color: var(--gray-900);
-      margin-bottom: 8px;
+      color: var(--color-foreground);
+      margin-bottom: 4px;
     }
     
     .empty-card-description {
       font-size: 0.875rem;
-      color: var(--gray-500);
+      color: var(--color-muted-foreground);
       max-width: 400px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
     
     /* ============================================
-       DATATABLE (src/components/organisms/DataTable)
+       DATATABLE (Dscola)
+       Header: bg-gray-50, px-6 py-4
+       Cells: px-6 py-4
        ============================================ */
     
     .data-table-wrapper {
       background-color: white;
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--color-border);
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
@@ -505,11 +792,11 @@
     }
     
     .data-table th {
-      padding: 12px 24px;
+      padding: 16px 24px;
       text-align: left;
       font-weight: 500;
       color: var(--gray-600);
-      border-bottom: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--color-border);
     }
     
     .data-table td {
@@ -527,37 +814,36 @@
     }
     
     /* ============================================
-       TABS (src/components/ui/tabs)
+       TABS (Dscola)
+       Active: text-orange-500, border-b-orange-500
        ============================================ */
     
     .tabs-list {
       display: inline-flex;
-      background-color: var(--gray-100);
-      border-radius: var(--radius-md);
-      padding: 3px;
-      gap: 2px;
+      border-bottom: 1px solid var(--color-border);
+      gap: 0;
     }
     
     .tabs-trigger {
-      padding: 8px 16px;
+      padding: 12px 16px;
       font-size: 0.875rem;
       font-weight: 500;
-      color: var(--gray-600);
+      color: var(--color-muted-foreground);
       background-color: transparent;
       border: none;
-      border-radius: var(--radius-md);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
       cursor: pointer;
       transition: all 0.2s;
     }
     
     .tabs-trigger:hover {
-      color: var(--gray-900);
+      color: var(--color-foreground);
     }
     
     .tabs-trigger[data-active="true"] {
-      background-color: white;
       color: var(--color-orange-500);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      border-bottom-color: var(--color-orange-500);
     }
     
     .tabs-content {
@@ -565,7 +851,7 @@
     }
     
     /* ============================================
-       DIALOG/MODAL (src/components/ui/dialog)
+       DIALOG / MODAL (Dscola)
        ============================================ */
     
     .dialog-overlay {
@@ -588,13 +874,14 @@
     
     .dialog {
       background-color: white;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       padding: 24px;
       max-width: 480px;
       width: calc(100% - 32px);
       box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
       transform: scale(0.95);
       transition: transform 0.2s;
+      position: relative;
     }
     
     .dialog-overlay.open .dialog {
@@ -608,12 +895,12 @@
     .dialog-title {
       font-size: 1.125rem;
       font-weight: 600;
-      color: var(--gray-900);
+      color: var(--color-foreground);
     }
     
     .dialog-description {
       font-size: 0.875rem;
-      color: var(--gray-500);
+      color: var(--color-muted-foreground);
       margin-top: 4px;
     }
     
@@ -633,20 +920,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: rgba(0,0,0,0.6);
-      color: white;
+      background-color: transparent;
+      color: var(--gray-500);
       border: none;
-      border-radius: 9999px;
+      border-radius: var(--radius-md);
       cursor: pointer;
-      transition: background-color 0.2s;
+      transition: all 0.2s;
     }
     
     .dialog-close:hover {
-      background-color: rgba(0,0,0,0.8);
+      background-color: var(--gray-100);
     }
     
     /* ============================================
-       STEPPER / WIZARD
+       STEPLIST / STEPPER (Dscola)
        ============================================ */
     
     .stepper {
@@ -673,6 +960,7 @@
       font-weight: 600;
       background-color: var(--gray-200);
       color: var(--gray-500);
+      transition: all 0.2s;
     }
     
     .stepper-item.active .stepper-number {
@@ -681,18 +969,18 @@
     }
     
     .stepper-item.completed .stepper-number {
-      background-color: var(--success);
+      background-color: var(--status-approved);
       color: white;
     }
     
     .stepper-label {
       font-size: 0.875rem;
       font-weight: 500;
-      color: var(--gray-500);
+      color: var(--color-muted-foreground);
     }
     
     .stepper-item.active .stepper-label {
-      color: var(--gray-900);
+      color: var(--color-foreground);
     }
     
     .stepper-line {
@@ -703,11 +991,12 @@
     }
     
     .stepper-line.completed {
-      background-color: var(--success);
+      background-color: var(--status-approved);
     }
     
     /* ============================================
-       TOAST / NOTIFICATION
+       TOAST (Dscola)
+       Progress bar colors by variant
        ============================================ */
     
     .toast {
@@ -715,33 +1004,38 @@
       top: 24px;
       right: 24px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       padding: 16px 20px;
       background-color: white;
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
       z-index: 100;
       transform: translateX(120%);
       transition: transform 0.3s;
+      max-width: 400px;
     }
     
     .toast.show {
       transform: translateX(0);
     }
     
-    .toast-success { border-left: 4px solid var(--success); }
-    .toast-error { border-left: 4px solid var(--error); }
-    .toast-warning { border-left: 4px solid var(--warning); }
+    .toast-success { border-left: 4px solid var(--success-soft-text); }
+    .toast-error { border-left: 4px solid var(--error-soft-text); }
+    .toast-warning { border-left: 4px solid var(--warning-soft-text); }
+    .toast-info { border-left: 4px solid var(--color-orange-500); }
     
     .toast-icon {
       width: 20px;
       height: 20px;
+      flex-shrink: 0;
     }
     
-    .toast-success .toast-icon { color: var(--success); }
-    .toast-error .toast-icon { color: var(--error); }
+    .toast-success .toast-icon { color: var(--success-soft-text); }
+    .toast-error .toast-icon { color: var(--error-soft-text); }
+    .toast-warning .toast-icon { color: var(--warning-soft-text); }
+    .toast-info .toast-icon { color: var(--color-orange-500); }
     
     .toast-content {
       flex: 1;
@@ -750,12 +1044,13 @@
     .toast-title {
       font-size: 0.875rem;
       font-weight: 600;
-      color: var(--gray-900);
+      color: var(--color-foreground);
     }
     
     .toast-message {
       font-size: 0.75rem;
-      color: var(--gray-500);
+      color: var(--color-muted-foreground);
+      margin-top: 2px;
     }
     
     /* ============================================
@@ -764,46 +1059,75 @@
     
     .flex { display: flex; }
     .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
     .items-center { align-items: center; }
     .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
     .justify-between { justify-content: space-between; }
     .justify-center { justify-content: center; }
     .justify-end { justify-content: flex-end; }
+    .flex-1 { flex: 1; }
+    .gap-1 { gap: 4px; }
     .gap-2 { gap: 8px; }
     .gap-3 { gap: 12px; }
     .gap-4 { gap: 16px; }
     .gap-6 { gap: 24px; }
     .w-full { width: 100%; }
+    .w-48 { width: 192px; }
+    .w-64 { width: 256px; }
     .text-center { text-align: center; }
     .text-right { text-align: right; }
+    .mt-1 { margin-top: 4px; }
     .mt-2 { margin-top: 8px; }
     .mt-4 { margin-top: 16px; }
     .mt-6 { margin-top: 24px; }
+    .mb-1 { margin-bottom: 4px; }
     .mb-2 { margin-bottom: 8px; }
     .mb-4 { margin-bottom: 16px; }
     .mb-6 { margin-bottom: 24px; }
+    .ml-auto { margin-left: auto; }
     .p-4 { padding: 16px; }
+    .p-6 { padding: 24px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .px-6 { padding-left: 24px; padding-right: 24px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-4 { padding-top: 16px; padding-bottom: 16px; }
     .hidden { display: none; }
     .cursor-pointer { cursor: pointer; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
     
     .grid { display: grid; }
     .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
     .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
     .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
     
-    .text-orange { color: var(--color-orange-500); }
-    .text-success { color: var(--success); }
-    .text-error { color: var(--error); }
-    .text-gray-500 { color: var(--gray-500); }
-    .text-gray-600 { color: var(--gray-600); }
-    .text-gray-900 { color: var(--gray-900); }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-6 > * + * { margin-top: 24px; }
+    
+    .text-orange-500 { color: var(--color-orange-500); }
+    .text-success { color: var(--success-soft-text); }
+    .text-error { color: var(--error-soft-text); }
+    .text-muted-foreground { color: var(--color-muted-foreground); }
+    .text-foreground { color: var(--color-foreground); }
     
     .bg-orange-50 { background-color: var(--color-orange-50); }
-    .border-orange { border-color: var(--color-orange-500); }
+    .bg-gray-50 { background-color: var(--gray-50); }
+    .border-orange-500 { border-color: var(--color-orange-500); }
+    
+    .rounded-md { border-radius: var(--radius-md); }
+    .rounded-lg { border-radius: var(--radius-lg); }
+    .rounded-full { border-radius: 9999px; }
+    
+    .border { border: 1px solid var(--color-border); }
+    .border-dashed { border-style: dashed; }
+    
+    .shadow-sm { box-shadow: var(--shadow-sm); }
     
     /* ============================================
-       SCREEN NAVIGATION
+       SCREEN NAVIGATION (Prototype)
        ============================================ */
     
     .screen-nav {
@@ -818,6 +1142,7 @@
       border-radius: var(--radius-lg);
       box-shadow: 0 10px 25px rgba(0,0,0,0.15);
       z-index: 1000;
+      border: 1px solid var(--color-border);
     }
     
     .screen-nav-btn {
@@ -830,6 +1155,7 @@
       border-radius: var(--radius-md);
       cursor: pointer;
       transition: all 0.2s;
+      font-family: inherit;
     }
     
     .screen-nav-btn:hover {
@@ -869,17 +1195,17 @@
     }
     
     .channel-whatsapp {
-      background-color: #dcfce7;
-      color: #16a34a;
+      background-color: var(--success-bg);
+      color: var(--status-approved);
     }
     
     .channel-email {
-      background-color: #dbeafe;
-      color: #2563eb;
+      background-color: var(--info-bg);
+      color: var(--info-text);
     }
     
     /* ============================================
-       WHATSAPP MOCKUP (Estilo Hotmart)
+       WHATSAPP MOCKUP
        ============================================ */
     
     .whatsapp-mockup {
@@ -927,12 +1253,6 @@
       opacity: 0.9;
     }
     
-    .whatsapp-header-icons {
-      display: flex;
-      gap: 16px;
-      color: white;
-    }
-    
     .whatsapp-messages {
       flex: 1;
       display: flex;
@@ -959,6 +1279,7 @@
       line-height: 1.4;
       position: relative;
       box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+      margin-left: auto;
     }
     
     .whatsapp-bubble::before {
@@ -981,8 +1302,11 @@
       text-decoration: underline;
     }
     
-    .whatsapp-bubble .emoji {
-      font-size: 1rem;
+    .whatsapp-time {
+      font-size: 0.65rem;
+      color: #667781;
+      text-align: right;
+      margin-top: 4px;
     }
     
     /* ============================================
@@ -1001,19 +1325,10 @@
       }
     }
     
-    .channel-form-section {
-      flex: 1;
-    }
-    
-    .channel-preview-section {
-      position: sticky;
-      top: 24px;
-    }
-    
     .preview-label {
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--gray-500);
+      color: var(--color-muted-foreground);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-bottom: 12px;
@@ -1025,7 +1340,7 @@
       align-items: flex-start;
       gap: 12px;
       padding: 16px;
-      background-color: var(--gray-50);
+      background-color: var(--warning-soft-bg);
       border-radius: var(--radius-md);
       border-left: 3px solid var(--color-orange-500);
       margin-bottom: 24px;
@@ -1043,7 +1358,7 @@
     }
     
     .sender-info-box-content strong {
-      color: var(--gray-900);
+      color: var(--color-foreground);
     }
     
     .sender-info-box-content a {
@@ -1059,13 +1374,13 @@
     .personalization-section {
       margin-top: 24px;
       padding-top: 24px;
-      border-top: 1px solid var(--gray-200);
+      border-top: 1px solid var(--color-border);
     }
     
     .personalization-title {
       font-size: 0.875rem;
       font-weight: 600;
-      color: var(--gray-900);
+      color: var(--color-foreground);
       margin-bottom: 16px;
     }
     
@@ -1078,10 +1393,11 @@
       align-items: center;
       gap: 16px;
       padding: 16px;
-      border: 2px solid var(--gray-200);
+      border: 2px solid var(--color-border);
       border-radius: var(--radius-md);
       cursor: pointer;
       transition: all 0.2s;
+      background-color: white;
     }
     
     .product-select-card:hover:not(.disabled) {
@@ -1089,20 +1405,14 @@
       background-color: var(--gray-50);
     }
     
-    .product-select-card:has(.product-checkbox-input:checked) {
+    .product-select-card.selected {
       border-color: var(--color-orange-500);
       background-color: var(--color-orange-50);
     }
     
     .product-select-card.disabled {
-      pointer-events: none;
-    }
-    
-    .product-checkbox-input {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
+      opacity: 0.6;
+      cursor: not-allowed;
     }
     
     .product-checkbox-visual {
@@ -1118,7 +1428,7 @@
       color: transparent;
     }
     
-    .product-select-card:has(.product-checkbox-input:checked) .product-checkbox-visual {
+    .product-select-card.selected .product-checkbox-visual {
       background-color: var(--color-orange-500);
       border-color: var(--color-orange-500);
       color: white;
@@ -1127,44 +1437,29 @@
     .product-thumbnail {
       width: 64px;
       height: 64px;
-      background-color: var(--gray-200);
+      background-color: var(--gray-100);
       border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--gray-400);
+      flex-shrink: 0;
     }
     
     .product-info {
       flex: 1;
+      min-width: 0;
     }
     
     .product-name {
       font-weight: 600;
-      color: var(--gray-900);
+      color: var(--color-foreground);
       margin-bottom: 4px;
     }
     
     .product-price {
       font-size: 0.875rem;
-      color: var(--gray-500);
-    }
-    
-    .product-checkbox {
-      width: 24px;
-      height: 24px;
-      border: 2px solid var(--gray-300);
-      border-radius: 9999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-    
-    .product-select-card.selected .product-checkbox {
-      background-color: var(--color-orange-500);
-      border-color: var(--color-orange-500);
-      color: white;
+      color: var(--color-muted-foreground);
     }
     
     /* ============================================
@@ -1184,7 +1479,7 @@
       position: relative;
       padding: 16px;
       background-color: white;
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
     }
     
@@ -1204,107 +1499,178 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
     
     .cadence-item-title {
       font-weight: 600;
-      color: var(--gray-900);
+      color: var(--color-foreground);
     }
     
-    .cadence-item-time {
-      font-size: 0.75rem;
-      color: var(--gray-500);
-    }
-    
-    .cadence-channels {
+    .cadence-item-actions {
       display: flex;
       gap: 8px;
     }
     
     /* ============================================
-       INFO BOX (Regras de Negócio)
+       SEPARATOR (Dscola)
        ============================================ */
     
-    .info-box {
-      display: flex;
-      gap: 12px;
-      padding: 16px;
-      background-color: var(--info-bg);
-      border-radius: var(--radius-md);
-      margin-top: 16px;
+    .separator {
+      height: 1px;
+      background-color: var(--color-border);
+      width: 100%;
     }
     
-    .info-box-icon {
-      color: var(--info);
-      flex-shrink: 0;
+    .separator-vertical {
+      width: 1px;
+      height: 100%;
+      background-color: var(--color-border);
     }
-    
-    .info-box-content {
-      font-size: 0.875rem;
-      color: #1e40af;
-    }
-    
-    .warning-box {
-      background-color: var(--warning-bg);
-    }
-    
-    .warning-box .info-box-icon { color: var(--warning); }
-    .warning-box .info-box-content { color: #92400e; }
     
     /* ============================================
-       RESPONSIVE
+       TOOLTIP (Dscola)
        ============================================ */
     
-    @media (max-width: 768px) {
-      .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
-      
-      .page-header {
-        flex-direction: column;
-        gap: 16px;
-      }
-      
-      .screen-nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        max-width: calc(100% - 48px);
-      }
+    .tooltip-wrapper {
+      position: relative;
+      display: inline-flex;
+    }
+    
+    .tooltip-trigger {
+      cursor: help;
+      color: var(--gray-400);
+    }
+    
+    .tooltip-content {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 12px;
+      background-color: var(--gray-900);
+      color: white;
+      font-size: 0.75rem;
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+      z-index: 50;
+    }
+    
+    .tooltip-wrapper:hover .tooltip-content {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    /* ============================================
+       DROPDOWN MENU (Dscola)
+       ============================================ */
+    
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 4px;
+      background-color: white;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      min-width: 160px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: all 0.2s;
+      z-index: 50;
+    }
+    
+    .dropdown.open .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      font-size: 0.875rem;
+      color: var(--color-foreground);
+      cursor: pointer;
+      transition: background-color 0.2s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--color-orange-50);
+      color: var(--color-orange-500);
+    }
+    
+    .dropdown-item-destructive {
+      color: var(--error-soft-text);
+    }
+    
+    .dropdown-item-destructive:hover {
+      background-color: var(--error-soft-bg);
+      color: var(--error-soft-text);
+    }
+    
+    .dropdown-separator {
+      height: 1px;
+      background-color: var(--color-border);
+      margin: 4px 0;
     }
   </style>
 </head>
 <body>
   
+  <!-- Toast Container -->
+  <div id="toast" class="toast toast-success">
+    <i data-lucide="check-circle" class="toast-icon"></i>
+    <div class="toast-content">
+      <div class="toast-title">Sucesso!</div>
+      <div class="toast-message">Automação criada com sucesso.</div>
+    </div>
+  </div>
+  
   <!-- ============================================
-       TELA 1: ESTADO VAZIO (Onboarding)
+       TELA 1: ESTADO VAZIO (EmptyCard)
        ============================================ -->
   <div id="screen-empty" class="screen active">
     <div class="page-container">
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Recuperação de Carrinho</h1>
-          <p class="page-description">Automatize o envio de mensagens para recuperar vendas abandonadas</p>
-        </div>
+      <div class="title-section">
+        <h1 class="title-section-title">Recuperação de Carrinho</h1>
+        <p class="title-section-description">Recupere vendas perdidas com mensagens automáticas para clientes que abandonaram o checkout.</p>
       </div>
       
-      <div class="empty-card">
-        <div class="empty-card-icon">
-          <i data-lucide="shopping-cart" style="width: 64px; height: 64px;"></i>
-        </div>
-        <h2 class="empty-card-title">Comece a recuperar vendas</h2>
-        <p class="empty-card-description">
-          Configure automações para enviar mensagens de recuperação via WhatsApp e E-mail para clientes que abandonaram o carrinho.
-        </p>
-        <button class="btn btn-primary" onclick="showScreen('screen-create-step1')">
+      <div class="empty-card" style="min-height: 400px;">
+        <i data-lucide="shopping-cart" class="empty-card-icon"></i>
+        <h3 class="empty-card-title">Nenhuma automação configurada</h3>
+        <p class="empty-card-description">Configure sua primeira automação de recuperação de carrinho abandonado e comece a recuperar vendas perdidas.</p>
+        <button class="btn btn-default" onclick="showScreen('screen-step1')">
           <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
           Criar automação
         </button>
-        
-        <div class="info-box" style="max-width: 500px; margin-top: 32px; text-align: left;">
-          <i data-lucide="info" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-          <div class="info-box-content">
-            <strong>Como funciona?</strong><br>
-            Quando um cliente abandona o checkout, enviamos até 3 mensagens de follow-up nos horários ideais para maximizar a conversão.
+      </div>
+      
+      <div class="alert-message alert-message-info mt-6">
+        <i data-lucide="info" class="alert-message-icon"></i>
+        <div class="alert-message-content">
+          <div class="alert-message-title">Como funciona?</div>
+          <div class="alert-message-description">
+            Quando um cliente abandona o carrinho, enviamos mensagens automáticas por WhatsApp e/ou e-mail para lembrá-lo de completar a compra. Você define a cadência e o conteúdo das mensagens.
           </div>
         </div>
       </div>
@@ -1312,408 +1678,175 @@
   </div>
   
   <!-- ============================================
-       TELA 2: CRIAR AUTOMAÇÃO - PASSO 1 (Produtos - Múltipla Seleção)
+       TELA 2: CRIAR - PASSO 1 (Seleção de Produtos)
        ============================================ -->
-  <div id="screen-create-step1" class="screen">
+  <div id="screen-step1" class="screen">
     <div class="page-container">
-      <div class="page-header">
-        <div>
-          <button class="btn btn-ghost" onclick="showScreen('screen-empty')">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-            Voltar
-          </button>
+      <div class="title-section">
+        <h1 class="title-section-title">Criar nova automação</h1>
+      </div>
+      
+      <!-- Stepper -->
+      <div class="stepper">
+        <div class="stepper-item active">
+          <div class="stepper-number">1</div>
+          <span class="stepper-label">Produtos</span>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item">
+          <div class="stepper-number">2</div>
+          <span class="stepper-label">Canais</span>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item">
+          <div class="stepper-number">3</div>
+          <span class="stepper-label">Cadência</span>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item">
+          <div class="stepper-number">4</div>
+          <span class="stepper-label">Revisar</span>
         </div>
       </div>
       
-      <div class="card" style="max-width: 900px; margin: 0 auto;">
-        <h2 class="heading3 mb-6">Criar nova automação</h2>
-        
-        <!-- Stepper -->
-        <div class="stepper">
-          <div class="stepper-item active">
-            <div class="stepper-number">1</div>
-            <span class="stepper-label">Produtos</span>
-          </div>
-          <div class="stepper-line"></div>
-          <div class="stepper-item">
-            <div class="stepper-number">2</div>
-            <span class="stepper-label">Canais</span>
-          </div>
-          <div class="stepper-line"></div>
-          <div class="stepper-item">
-            <div class="stepper-number">3</div>
-            <span class="stepper-label">Cadência</span>
-          </div>
-          <div class="stepper-line"></div>
-          <div class="stepper-item">
-            <div class="stepper-number">4</div>
-            <span class="stepper-label">Revisar</span>
-          </div>
-        </div>
-        
+      <div class="card">
         <div class="flex justify-between items-start mb-4">
           <div>
-            <h3 class="heading4 mb-1">Selecione os produtos</h3>
-            <p class="text-muted">Escolha um ou mais produtos para aplicar a mesma configuração de recuperação.</p>
+            <h2 class="heading4">Selecione os produtos</h2>
+            <p class="text-muted mt-1">Escolha um ou mais produtos para aplicar a mesma configuração de recuperação.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="badge badge-orange" id="selected-count">0 selecionados</span>
-          </div>
-        </div>
-        
-        <!-- Search and Filters -->
-        <div class="flex gap-3 mb-4">
-          <div class="input-wrapper" style="flex: 1;">
-            <input type="text" class="input" placeholder="Buscar produto pelo nome..." id="product-search">
-          </div>
-          <select class="select" style="width: 200px;">
-            <option value="">Todos os tipos</option>
-            <option value="course">Cursos</option>
-            <option value="ebook">E-books</option>
-            <option value="mentorship">Mentorias</option>
-            <option value="subscription">Assinaturas</option>
-          </select>
+          <span id="selectedCount" class="badge badge-primary">0 selecionados</span>
         </div>
         
         <!-- Select All -->
-        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-md mb-4">
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" id="select-all-products" class="product-checkbox-input" onchange="toggleSelectAll(this)">
-            <span class="text-sm font-medium">Selecionar todos os produtos elegíveis</span>
-          </label>
-          <span class="text-xs text-gray-500">(5 produtos disponíveis)</span>
+        <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-md mb-4">
+          <div class="checkbox" data-checked="false" onclick="toggleSelectAll()" id="selectAllCheckbox">
+            <i data-lucide="check" style="width: 14px; height: 14px;"></i>
+          </div>
+          <label class="text-small cursor-pointer" onclick="toggleSelectAll()">Selecionar todos os produtos elegíveis</label>
+          <span class="text-muted">(5 produtos disponíveis)</span>
         </div>
         
-        <!-- Product List - Multiple Selection -->
-        <div class="flex flex-col gap-3" id="product-list">
-          <label class="product-select-card" data-product-id="1">
-            <input type="checkbox" class="product-checkbox-input" onchange="updateSelectedCount()">
+        <!-- Product List -->
+        <div class="space-y-4">
+          <div class="product-select-card" onclick="toggleProduct(this)">
+            <div class="product-checkbox-visual">
+              <i data-lucide="check" style="width: 14px; height: 14px;"></i>
+            </div>
             <div class="product-thumbnail">
-              <i data-lucide="package" style="width: 24px; height: 24px;"></i>
+              <i data-lucide="book-open" style="width: 24px; height: 24px;"></i>
             </div>
             <div class="product-info">
               <div class="product-name">Curso Completo de Marketing Digital</div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-sm text-gray-500">R$ 497,00</span>
-                <span class="badge badge-default" style="font-size: 10px;">Curso</span>
-              </div>
+              <div class="product-price">R$ 497,00</div>
+              <span class="badge badge-default mt-2">Curso</span>
             </div>
+          </div>
+          
+          <div class="product-select-card" onclick="toggleProduct(this)">
             <div class="product-checkbox-visual">
               <i data-lucide="check" style="width: 14px; height: 14px;"></i>
             </div>
-          </label>
-          
-          <label class="product-select-card" data-product-id="2">
-            <input type="checkbox" class="product-checkbox-input" checked onchange="updateSelectedCount()">
             <div class="product-thumbnail">
-              <i data-lucide="package" style="width: 24px; height: 24px;"></i>
+              <i data-lucide="users" style="width: 24px; height: 24px;"></i>
             </div>
             <div class="product-info">
               <div class="product-name">Mentoria Premium de Vendas</div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-sm text-gray-500">R$ 1.997,00</span>
-                <span class="badge badge-default" style="font-size: 10px;">Mentoria</span>
-              </div>
+              <div class="product-price">R$ 1.997,00</div>
+              <span class="badge badge-default mt-2">Mentoria</span>
             </div>
+          </div>
+          
+          <div class="product-select-card" onclick="toggleProduct(this)">
             <div class="product-checkbox-visual">
               <i data-lucide="check" style="width: 14px; height: 14px;"></i>
             </div>
-          </label>
-          
-          <label class="product-select-card" data-product-id="3">
-            <input type="checkbox" class="product-checkbox-input" checked onchange="updateSelectedCount()">
             <div class="product-thumbnail">
-              <i data-lucide="package" style="width: 24px; height: 24px;"></i>
+              <i data-lucide="file-text" style="width: 24px; height: 24px;"></i>
             </div>
             <div class="product-info">
               <div class="product-name">E-book: Estratégias de Conversão</div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-sm text-gray-500">R$ 47,00</span>
-                <span class="badge badge-default" style="font-size: 10px;">E-book</span>
-              </div>
+              <div class="product-price">R$ 47,00</div>
+              <span class="badge badge-default mt-2">E-book</span>
             </div>
+          </div>
+          
+          <div class="product-select-card" onclick="toggleProduct(this)">
             <div class="product-checkbox-visual">
               <i data-lucide="check" style="width: 14px; height: 14px;"></i>
             </div>
-          </label>
-          
-          <label class="product-select-card" data-product-id="4">
-            <input type="checkbox" class="product-checkbox-input" onchange="updateSelectedCount()">
             <div class="product-thumbnail">
-              <i data-lucide="package" style="width: 24px; height: 24px;"></i>
+              <i data-lucide="crown" style="width: 24px; height: 24px;"></i>
             </div>
             <div class="product-info">
               <div class="product-name">Comunidade VIP - Acesso Anual</div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-sm text-gray-500">R$ 997,00/ano</span>
-                <span class="badge badge-default" style="font-size: 10px;">Assinatura</span>
-              </div>
+              <div class="product-price">R$ 997,00/ano</div>
+              <span class="badge badge-default mt-2">Assinatura</span>
             </div>
+          </div>
+          
+          <div class="product-select-card" onclick="toggleProduct(this)">
             <div class="product-checkbox-visual">
               <i data-lucide="check" style="width: 14px; height: 14px;"></i>
             </div>
-          </label>
-          
-          <label class="product-select-card" data-product-id="5">
-            <input type="checkbox" class="product-checkbox-input" onchange="updateSelectedCount()">
             <div class="product-thumbnail">
-              <i data-lucide="package" style="width: 24px; height: 24px;"></i>
+              <i data-lucide="video" style="width: 24px; height: 24px;"></i>
             </div>
             <div class="product-info">
               <div class="product-name">Workshop Intensivo de Copy</div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-sm text-gray-500">R$ 297,00</span>
-                <span class="badge badge-default" style="font-size: 10px;">Curso</span>
-              </div>
+              <div class="product-price">R$ 297,00</div>
+              <span class="badge badge-default mt-2">Curso</span>
             </div>
+          </div>
+        </div>
+        
+        <!-- Products with active automation -->
+        <div class="mt-6 p-4 border border-dashed rounded-md">
+          <div class="text-small text-muted-foreground mb-3">Produtos com automação ativa</div>
+          <div class="product-select-card disabled">
             <div class="product-checkbox-visual">
               <i data-lucide="check" style="width: 14px; height: 14px;"></i>
             </div>
-          </label>
-        </div>
-        
-        <!-- Products with existing automation (disabled) -->
-        <div class="mt-6">
-          <div class="text-xs text-gray-500 uppercase font-medium mb-2">Produtos com automação ativa</div>
-          <div class="flex flex-col gap-2">
-            <div class="product-select-card disabled" style="opacity: 0.6; cursor: not-allowed;">
-              <div class="product-thumbnail" style="background-color: var(--gray-100);">
-                <i data-lucide="package" style="width: 24px; height: 24px;"></i>
-              </div>
-              <div class="product-info">
-                <div class="product-name">Masterclass de Instagram</div>
-                <div class="flex items-center gap-2 mt-1">
-                  <span class="text-sm text-gray-500">R$ 197,00</span>
-                  <span class="badge badge-success" style="font-size: 10px;">Automação ativa</span>
-                </div>
-              </div>
+            <div class="product-thumbnail">
+              <i data-lucide="instagram" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div class="product-info">
+              <div class="product-name">Masterclass de Instagram</div>
+              <div class="product-price">R$ 197,00</div>
+              <span class="badge badge-success-soft mt-2">Automação ativa</span>
             </div>
           </div>
         </div>
         
-        <div class="info-box mt-4">
-          <i data-lucide="info" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-          <div class="info-box-content">
-            <strong>Dica:</strong> Você pode selecionar múltiplos produtos para aplicar a mesma configuração de recuperação. Os produtos compartilharão os mesmos canais e cadência.
+        <!-- Info tip -->
+        <div class="alert-message alert-message-info mt-6">
+          <i data-lucide="lightbulb" class="alert-message-icon"></i>
+          <div class="alert-message-content">
+            <div class="alert-message-description">
+              <strong>Dica:</strong> Você pode selecionar múltiplos produtos para aplicar a mesma configuração de recuperação. Os produtos compartilharão os mesmos canais e cadência.
+            </div>
           </div>
         </div>
         
-        <div class="info-box warning-box mt-2">
-          <i data-lucide="alert-triangle" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-          <div class="info-box-content">
-            <strong>RN-EL-01:</strong> Apenas produtos ativos e com checkout habilitado aparecem nesta lista.
+        <!-- Business rule note -->
+        <div class="alert-message alert-message-neutral mt-4">
+          <i data-lucide="info" class="alert-message-icon"></i>
+          <div class="alert-message-content">
+            <div class="alert-message-description">
+              <strong>RN-EL-01:</strong> Apenas produtos ativos e com checkout habilitado aparecem nesta lista.
+            </div>
           </div>
-        </div>
-        
-        <div class="flex justify-between items-center mt-6">
-          <span class="text-sm text-gray-500" id="selection-summary">2 produtos selecionados</span>
-          <div class="flex gap-3">
-            <button class="btn btn-outline" onclick="showScreen('screen-empty')">Cancelar</button>
-            <button class="btn btn-primary" onclick="showScreen('screen-create-step2')" id="continue-btn">
-              Continuar
-              <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <!-- ============================================
-       TELA 3: CRIAR AUTOMAÇÃO - PASSO 2 (Canais)
-       ============================================ -->
-  <div id="screen-create-step2" class="screen">
-    <div class="page-container">
-      <div class="page-header">
-        <div>
-          <button class="btn btn-ghost" onclick="showScreen('screen-create-step1')">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-            Voltar
-          </button>
         </div>
       </div>
       
-      <div class="card" style="max-width: 1100px; margin: 0 auto;">
-        <h2 class="heading3 mb-6">Criar nova automação</h2>
-        
-        <!-- Stepper -->
-        <div class="stepper">
-          <div class="stepper-item completed">
-            <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
-            <span class="stepper-label">Produto</span>
-          </div>
-          <div class="stepper-line completed"></div>
-          <div class="stepper-item active">
-            <div class="stepper-number">2</div>
-            <span class="stepper-label">Canais</span>
-          </div>
-          <div class="stepper-line"></div>
-          <div class="stepper-item">
-            <div class="stepper-number">3</div>
-            <span class="stepper-label">Cadência</span>
-          </div>
-          <div class="stepper-line"></div>
-          <div class="stepper-item">
-            <div class="stepper-number">4</div>
-            <span class="stepper-label">Revisar</span>
-          </div>
-        </div>
-        
-        <!-- WHATSAPP SECTION -->
-        <div class="card mb-6" style="border: 2px solid #25D366;">
-          <div class="flex justify-between items-center mb-4">
-            <div class="flex items-center gap-3">
-              <div class="channel-icon channel-whatsapp" style="width: 40px; height: 40px;">
-                <i data-lucide="message-circle" style="width: 22px; height: 22px;"></i>
-              </div>
-              <div>
-                <div class="font-semibold text-gray-900" style="font-size: 1.1rem;">WhatsApp</div>
-                <div class="text-sm text-gray-500">Enviar mensagem de recuperação</div>
-              </div>
-            </div>
-            <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
-              <span class="switch-thumb"></span>
-            </button>
-          </div>
-          
-          <div class="channel-config-layout">
-            <!-- Left: Form -->
-            <div class="channel-form-section">
-              <h4 class="heading4 mb-4">Enviar uma mensagem</h4>
-              
-              <!-- Sender Info -->
-              <div class="sender-info-box">
-                <i data-lucide="send" class="sender-info-box-icon" style="width: 20px; height: 20px;"></i>
-                <div class="sender-info-box-content">
-                  <strong>Número para envio</strong><br>
-                  Envios feitos pela <strong>Voomp</strong>. O número oficial da plataforma será utilizado para disparar as mensagens de recuperação. <a href="#">Saiba mais</a>
-                </div>
-              </div>
-              
-              <!-- Personalized Data Section -->
-              <div class="personalization-section" style="margin-top: 0; padding-top: 0; border-top: none;">
-                <div class="personalization-title">Dados personalizados</div>
-                
-                <div class="input-wrapper mb-4">
-                  <label class="input-label">Nome do(a) Produtor(a)</label>
-                  <input type="text" class="input" id="wa-producer-name" placeholder="Insira o nome do(a) produtor(a)" value="João Silva" oninput="updateWhatsAppPreview()">
-                </div>
-                
-                <div class="input-wrapper mb-4">
-                  <label class="input-label">Email ou telefone para conversa no WhatsApp</label>
-                  <input type="text" class="input" id="wa-contact" placeholder="Insira o email ou telefone para conversa no WhatsApp" value="contato@voomp.com.br" oninput="updateWhatsAppPreview()">
-                </div>
-                
-                <div class="input-wrapper mb-4">
-                  <label class="input-label">Link do Pagamento</label>
-                  <div class="flex items-center gap-2 p-3 bg-gray-50 rounded-md">
-                    <i data-lucide="info" style="width: 16px; height: 16px; color: var(--gray-500);"></i>
-                    <span class="text-sm text-gray-600">O link de pagamento enviado é o que o cliente acessou a sua página de pagamento.</span>
-                  </div>
-                </div>
-              </div>
-              
-              <div class="info-box" style="margin-top: 16px;">
-                <i data-lucide="clock" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-                <div class="info-box-content">
-                  <strong>Horário de envio:</strong> 09h às 23h30 (horário de Brasília). Mensagens fora desse horário serão agendadas para o próximo período válido.
-                </div>
-              </div>
-            </div>
-            
-            <!-- Right: WhatsApp Preview -->
-            <div class="channel-preview-section">
-              <div class="preview-label">Pré-visualização</div>
-              <div class="whatsapp-mockup">
-                <div class="whatsapp-header">
-                  <div class="whatsapp-avatar">
-                    <i data-lucide="user" style="width: 20px; height: 20px; color: white;"></i>
-                  </div>
-                  <div class="whatsapp-contact-info">
-                    <div class="whatsapp-contact-name" id="wa-preview-name">Produtor(a)</div>
-                    <div class="whatsapp-contact-status">Online</div>
-                  </div>
-                  <div class="whatsapp-header-icons">
-                    <i data-lucide="video" style="width: 20px; height: 20px;"></i>
-                    <i data-lucide="phone" style="width: 20px; height: 20px;"></i>
-                  </div>
-                </div>
-                
-                <div class="whatsapp-messages">
-                  <div class="whatsapp-date-badge">Hoje</div>
-                  
-                  <div class="whatsapp-bubble">
-                    Olá, <span class="highlight">Nome do(a) comprador(a)</span>, tudo bem? <span class="emoji">👋</span>
-                    <br><br>
-                    Somos da <span class="highlight">Voomp</span>, a plataforma onde o produto <span class="highlight">Nome do Produto</span> está cadastrado.
-                    <br><br>
-                    Vimos que você deixou ele no seu carrinho, mas não finalizou a compra <span class="emoji">🛒</span>
-                    <br><br>
-                    Não perca esta oportunidade! Para finalizar a compra e garantir seu acesso ao produto <span class="highlight">Nome do Produto</span>, acesse o link abaixo <span class="emoji">👇</span>
-                    <br>
-                    <span class="link">Link do Pagamento</span>
-                    <br><br>
-                    É rápido, prático e 100% confiável <span class="emoji">✅</span>
-                    <br><br>
-                    Se tiver alguma dúvida, envie uma mensagem para o(a) produtor(a) deste conteúdo, <span class="highlight" id="wa-preview-producer">Nome do(a) Produtor(a)</span>:
-                    <br>
-                    <span id="wa-preview-contact">Email ou telefone para conversa no WhatsApp</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- EMAIL SECTION -->
-        <div class="card mb-4" style="border: 2px solid #3b82f6;">
-          <div class="flex justify-between items-center mb-4">
-            <div class="flex items-center gap-3">
-              <div class="channel-icon channel-email" style="width: 40px; height: 40px;">
-                <i data-lucide="mail" style="width: 22px; height: 22px;"></i>
-              </div>
-              <div>
-                <div class="font-semibold text-gray-900" style="font-size: 1.1rem;">E-mail</div>
-                <div class="text-sm text-gray-500">Comunicação complementar</div>
-              </div>
-            </div>
-            <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
-              <span class="switch-thumb"></span>
-            </button>
-          </div>
-          
-          <!-- Sender Info -->
-          <div class="sender-info-box">
-            <i data-lucide="send" class="sender-info-box-icon" style="width: 20px; height: 20px;"></i>
-            <div class="sender-info-box-content">
-              <strong>Remetente do e-mail</strong><br>
-              Os e-mails serão enviados pelo domínio oficial da <strong>Voomp</strong> (noreply@voomp.com.br). O nome do remetente será personalizado conforme configurado abaixo.
-            </div>
-          </div>
-          
-          <div class="grid grid-cols-2 gap-4">
-            <div class="input-wrapper">
-              <label class="input-label">Nome do remetente <span class="required">*</span></label>
-              <input type="text" class="input" value="Equipe Voomp" placeholder="Nome que aparecerá no e-mail">
-            </div>
-            <div class="input-wrapper">
-              <label class="input-label">E-mail de resposta (opcional)</label>
-              <input type="email" class="input" placeholder="seuemail@dominio.com">
-              <span class="input-hint">Onde o cliente pode responder</span>
-            </div>
-          </div>
-          
-          <div class="info-box" style="margin-top: 16px;">
-            <i data-lucide="clock" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-            <div class="info-box-content">
-              <strong>Horário de envio:</strong> 09h às 18h (horário de Brasília). E-mails fora desse horário serão agendados para o próximo período válido.
-            </div>
-          </div>
-        </div>
-        
-        <div class="flex justify-end gap-3 mt-6">
-          <button class="btn btn-outline" onclick="showScreen('screen-create-step1')">Voltar</button>
-          <button class="btn btn-primary" onclick="showScreen('screen-create-step3')">
+      <div class="flex justify-between mt-6">
+        <button class="btn btn-outline-gray" onclick="showScreen('screen-empty')">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+          Voltar
+        </button>
+        <div class="flex gap-2 items-center">
+          <span id="selectedCountFooter" class="text-small text-muted-foreground">2 produtos selecionados</span>
+          <button class="btn btn-default" onclick="showScreen('screen-step2')">
             Continuar
             <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
           </button>
@@ -1723,57 +1856,260 @@
   </div>
   
   <!-- ============================================
-       TELA 4: CRIAR AUTOMAÇÃO - PASSO 3 (Cadência)
+       TELA 3: CRIAR - PASSO 2 (Canais - WhatsApp)
        ============================================ -->
-  <div id="screen-create-step3" class="screen">
+  <div id="screen-step2" class="screen">
     <div class="page-container">
-      <div class="page-header">
-        <div>
-          <button class="btn btn-ghost" onclick="showScreen('screen-create-step2')">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-            Voltar
-          </button>
+      <div class="title-section">
+        <h1 class="title-section-title">Criar nova automação</h1>
+      </div>
+      
+      <!-- Stepper -->
+      <div class="stepper">
+        <div class="stepper-item completed">
+          <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
+          <span class="stepper-label">Produtos</span>
+        </div>
+        <div class="stepper-line completed"></div>
+        <div class="stepper-item active">
+          <div class="stepper-number">2</div>
+          <span class="stepper-label">Canais</span>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item">
+          <div class="stepper-number">3</div>
+          <span class="stepper-label">Cadência</span>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item">
+          <div class="stepper-number">4</div>
+          <span class="stepper-label">Revisar</span>
         </div>
       </div>
       
-      <div class="card" style="max-width: 800px; margin: 0 auto;">
-        <h2 class="heading3 mb-6">Criar nova automação</h2>
-        
-        <!-- Stepper -->
-        <div class="stepper">
-          <div class="stepper-item completed">
-            <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
-            <span class="stepper-label">Produto</span>
+      <div class="channel-config-layout">
+        <!-- Form Section -->
+        <div class="card">
+          <h2 class="heading4 mb-4">Configure os canais de comunicação</h2>
+          
+          <!-- Sender Info Box -->
+          <div class="sender-info-box">
+            <i data-lucide="smartphone" class="sender-info-box-icon" style="width: 20px; height: 20px;"></i>
+            <div class="sender-info-box-content">
+              <strong>As mensagens serão enviadas pelo número oficial da Voomp.</strong><br>
+              Seu cliente receberá a mensagem identificada com o nome da sua conta. 
+              <a href="#">Saiba mais sobre o envio de mensagens</a>
+            </div>
           </div>
-          <div class="stepper-line completed"></div>
-          <div class="stepper-item completed">
-            <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
-            <span class="stepper-label">Canais</span>
+          
+          <!-- WhatsApp Channel -->
+          <div class="border rounded-lg p-4 mb-4">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="channel-icon channel-whatsapp">
+                  <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
+                </div>
+                <div>
+                  <div class="font-semibold">WhatsApp</div>
+                  <div class="text-muted text-xs">Mensagens via WhatsApp Business API</div>
+                </div>
+              </div>
+              <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+            
+            <div class="separator mb-4"></div>
+            
+            <div class="space-y-4">
+              <div class="input-wrapper">
+                <label class="input-label">
+                  Nome do remetente (como aparece no WhatsApp)
+                  <span class="required">*</span>
+                </label>
+                <input type="text" class="input" value="Voomp Store" id="senderName" oninput="updateWhatsAppPreview()">
+                <span class="input-hint">Este nome aparecerá como remetente da mensagem</span>
+              </div>
+              
+              <div class="input-wrapper">
+                <label class="input-label">
+                  Mensagem
+                  <span class="required">*</span>
+                </label>
+                <textarea class="textarea" rows="4" id="whatsappMessage" oninput="updateWhatsAppPreview()">Olá {nome}! 👋
+
+Notamos que você deixou alguns itens no carrinho. Que tal finalizar sua compra?
+
+🛒 {produto} - {valor}
+
+Clique aqui para continuar: {link}
+
+Qualquer dúvida, estamos à disposição!</textarea>
+                <span class="input-hint">Use as variáveis disponíveis para personalizar</span>
+              </div>
+              
+              <!-- Personalization Section -->
+              <div class="personalization-section">
+                <div class="personalization-title">Dados personalizados disponíveis</div>
+                <div class="flex flex-wrap gap-2">
+                  <button class="btn btn-secondary btn-sm" onclick="insertVariable('{nome}')">{nome}</button>
+                  <button class="btn btn-secondary btn-sm" onclick="insertVariable('{produto}')">{produto}</button>
+                  <button class="btn btn-secondary btn-sm" onclick="insertVariable('{valor}')">{valor}</button>
+                  <button class="btn btn-secondary btn-sm" onclick="insertVariable('{link}')">{link}</button>
+                  <button class="btn btn-secondary btn-sm" onclick="insertVariable('{cupom}')">{cupom}</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="stepper-line completed"></div>
-          <div class="stepper-item active">
-            <div class="stepper-number">3</div>
-            <span class="stepper-label">Cadência</span>
+          
+          <!-- Email Channel -->
+          <div class="border rounded-lg p-4">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="channel-icon channel-email">
+                  <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+                </div>
+                <div>
+                  <div class="font-semibold">E-mail</div>
+                  <div class="text-muted text-xs">Mensagens por e-mail transacional</div>
+                </div>
+              </div>
+              <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+            
+            <div class="separator mb-4"></div>
+            
+            <div class="space-y-4">
+              <div class="input-wrapper">
+                <label class="input-label">
+                  Assunto do e-mail
+                  <span class="required">*</span>
+                </label>
+                <input type="text" class="input" value="Você esqueceu algo no carrinho! 🛒">
+              </div>
+              
+              <div class="input-wrapper">
+                <label class="input-label">
+                  Corpo do e-mail
+                  <span class="required">*</span>
+                </label>
+                <textarea class="textarea" rows="4">Olá {nome},
+
+Percebemos que você deixou o produto "{produto}" no carrinho.
+
+Que tal finalizar sua compra agora? Clique no botão abaixo:
+
+[Finalizar Compra]
+
+Qualquer dúvida, estamos à disposição!
+
+Atenciosamente,
+Equipe Voomp Store</textarea>
+              </div>
+            </div>
           </div>
-          <div class="stepper-line"></div>
-          <div class="stepper-item">
-            <div class="stepper-number">4</div>
-            <span class="stepper-label">Revisar</span>
+          
+          <!-- Business rules -->
+          <div class="alert-message alert-message-neutral mt-4">
+            <i data-lucide="clock" class="alert-message-icon"></i>
+            <div class="alert-message-content">
+              <div class="alert-message-description">
+                <strong>RN-WA-01:</strong> WhatsApp: envio permitido entre 09h e 23h30 (horário de Brasília).<br>
+                <strong>RN-EM-01:</strong> E-mail: envio permitido entre 09h e 18h (horário de Brasília).
+              </div>
+            </div>
           </div>
         </div>
         
-        <h3 class="heading4 mb-4">Configure a cadência de mensagens</h3>
-        <p class="text-muted mb-4">Defina quando cada mensagem será enviada após o abandono do carrinho.</p>
+        <!-- Preview Section -->
+        <div>
+          <div class="preview-label">Prévia do WhatsApp</div>
+          <div class="whatsapp-mockup">
+            <div class="whatsapp-header">
+              <div class="whatsapp-avatar">
+                <i data-lucide="user" style="width: 20px; height: 20px; color: white;"></i>
+              </div>
+              <div class="whatsapp-contact-info">
+                <div class="whatsapp-contact-name" id="previewSenderName">Voomp Store</div>
+                <div class="whatsapp-contact-status">online</div>
+              </div>
+            </div>
+            <div class="whatsapp-messages">
+              <div class="whatsapp-date-badge">Hoje</div>
+              <div class="whatsapp-bubble" id="previewBubble">
+                Olá <span class="highlight">João</span>! 👋<br><br>
+                Notamos que você deixou alguns itens no carrinho. Que tal finalizar sua compra?<br><br>
+                🛒 <span class="highlight">Curso de Marketing Digital</span> - <span class="highlight">R$ 497,00</span><br><br>
+                Clique aqui para continuar: <span class="link">vfrm.cc/xyz123</span><br><br>
+                Qualquer dúvida, estamos à disposição!
+                <div class="whatsapp-time">12:34 ✓✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex justify-between mt-6">
+        <button class="btn btn-outline-gray" onclick="showScreen('screen-step1')">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+          Voltar
+        </button>
+        <button class="btn btn-default" onclick="showScreen('screen-step3')">
+          Continuar
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ============================================
+       TELA 4: CRIAR - PASSO 3 (Cadência)
+       ============================================ -->
+  <div id="screen-step3" class="screen">
+    <div class="page-container">
+      <div class="title-section">
+        <h1 class="title-section-title">Criar nova automação</h1>
+      </div>
+      
+      <!-- Stepper -->
+      <div class="stepper">
+        <div class="stepper-item completed">
+          <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
+          <span class="stepper-label">Produtos</span>
+        </div>
+        <div class="stepper-line completed"></div>
+        <div class="stepper-item completed">
+          <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
+          <span class="stepper-label">Canais</span>
+        </div>
+        <div class="stepper-line completed"></div>
+        <div class="stepper-item active">
+          <div class="stepper-number">3</div>
+          <span class="stepper-label">Cadência</span>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item">
+          <div class="stepper-number">4</div>
+          <span class="stepper-label">Revisar</span>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h2 class="heading4 mb-2">Configure a cadência de envio</h2>
+        <p class="text-muted mb-6">Defina quando cada mensagem será enviada após o abandono do carrinho.</p>
         
-        <!-- Cadence Timeline -->
         <div class="cadence-timeline">
           <!-- Follow-up 1 -->
           <div class="cadence-item">
             <div class="cadence-item-header">
-              <div class="cadence-item-title">1º Follow-up</div>
-              <span class="badge badge-orange">Obrigatório</span>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-primary">1º Follow-up</span>
+                <span class="text-muted text-xs">Obrigatório</span>
+              </div>
             </div>
-            <div class="grid grid-cols-2 gap-4 mb-3">
+            <div class="grid grid-cols-2 gap-4">
               <div class="input-wrapper">
                 <label class="input-label">Tempo após abandono</label>
                 <select class="select">
@@ -1785,238 +2121,240 @@
               </div>
               <div class="input-wrapper">
                 <label class="input-label">Canais</label>
-                <div class="cadence-channels" style="margin-top: 8px;">
-                  <span class="badge badge-success">WhatsApp</span>
-                  <span class="badge badge-info">E-mail</span>
+                <div class="flex gap-2 mt-1">
+                  <span class="badge badge-success-soft">
+                    <i data-lucide="message-circle" style="width: 12px; height: 12px; margin-right: 4px;"></i>
+                    WhatsApp
+                  </span>
+                  <span class="badge badge-primary">
+                    <i data-lucide="mail" style="width: 12px; height: 12px; margin-right: 4px;"></i>
+                    E-mail
+                  </span>
                 </div>
               </div>
-            </div>
-            <div class="text-xs text-gray-500">
-              <i data-lucide="clock" style="width: 12px; height: 12px; display: inline; vertical-align: middle;"></i>
-              Enviado apenas dentro da janela permitida (09h-23h30 WhatsApp / 09h-18h E-mail)
             </div>
           </div>
           
           <!-- Follow-up 2 -->
           <div class="cadence-item">
             <div class="cadence-item-header">
-              <div class="cadence-item-title">2º Follow-up</div>
-              <span class="badge badge-default">Opcional</span>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-primary">2º Follow-up</span>
+                <span class="text-muted text-xs">Opcional</span>
+              </div>
+              <div class="cadence-item-actions">
+                <button class="btn btn-ghost btn-sm" style="color: var(--error-soft-text);">
+                  <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                </button>
+              </div>
             </div>
-            <div class="grid grid-cols-2 gap-4 mb-3">
+            <div class="grid grid-cols-2 gap-4">
               <div class="input-wrapper">
-                <label class="input-label">Tempo após abandono</label>
+                <label class="input-label">Tempo após 1º follow-up</label>
                 <select class="select">
-                  <option value="6">6 horas</option>
-                  <option value="12">12 horas</option>
-                  <option value="24" selected>24 horas</option>
-                  <option value="48">48 horas</option>
+                  <option value="1440">24 horas</option>
+                  <option value="2880" selected>48 horas</option>
+                  <option value="4320">72 horas</option>
                 </select>
               </div>
               <div class="input-wrapper">
                 <label class="input-label">Canais</label>
-                <div class="cadence-channels" style="margin-top: 8px;">
-                  <span class="badge badge-success">WhatsApp</span>
+                <div class="flex gap-2 mt-1">
+                  <span class="badge badge-success-soft">
+                    <i data-lucide="message-circle" style="width: 12px; height: 12px; margin-right: 4px;"></i>
+                    WhatsApp
+                  </span>
                 </div>
               </div>
-            </div>
-            <div class="flex items-center gap-2 mt-2">
-              <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
-                <span class="switch-thumb"></span>
-              </button>
-              <span class="text-small">Ativar 2º follow-up</span>
             </div>
           </div>
           
           <!-- Follow-up 3 -->
           <div class="cadence-item">
             <div class="cadence-item-header">
-              <div class="cadence-item-title">3º Follow-up</div>
-              <span class="badge badge-default">Opcional</span>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-primary">3º Follow-up</span>
+                <span class="text-muted text-xs">Opcional</span>
+              </div>
+              <div class="cadence-item-actions">
+                <button class="btn btn-ghost btn-sm" style="color: var(--error-soft-text);">
+                  <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                </button>
+              </div>
             </div>
-            <div class="grid grid-cols-2 gap-4 mb-3">
+            <div class="grid grid-cols-2 gap-4">
               <div class="input-wrapper">
-                <label class="input-label">Tempo após abandono</label>
+                <label class="input-label">Tempo após 2º follow-up</label>
                 <select class="select">
-                  <option value="48">48 horas</option>
-                  <option value="72" selected>72 horas</option>
-                  <option value="96">96 horas</option>
-                  <option value="168">7 dias</option>
+                  <option value="4320">72 horas</option>
+                  <option value="10080" selected>7 dias</option>
                 </select>
               </div>
               <div class="input-wrapper">
                 <label class="input-label">Canais</label>
-                <div class="cadence-channels" style="margin-top: 8px;">
-                  <span class="badge badge-info">E-mail</span>
-                </div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 mt-2">
-              <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
-                <span class="switch-thumb"></span>
-              </button>
-              <span class="text-small">Ativar 3º follow-up</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="info-box mt-4">
-          <i data-lucide="info" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-          <div class="info-box-content">
-            <strong>RN-CA-01:</strong> Máximo de 3 follow-ups por abandono. A cadência é interrompida automaticamente se o cliente concluir a compra.
-          </div>
-        </div>
-        
-        <div class="info-box warning-box mt-2">
-          <i data-lucide="alert-triangle" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-          <div class="info-box-content">
-            <strong>RN-AT-01:</strong> Atribuição da venda ao serviço: até 168 horas (7 dias) após a última interação.
-          </div>
-        </div>
-        
-        <div class="flex justify-end gap-3 mt-6">
-          <button class="btn btn-outline" onclick="showScreen('screen-create-step2')">Voltar</button>
-          <button class="btn btn-primary" onclick="showScreen('screen-create-step4')">
-            Continuar
-            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <!-- ============================================
-       TELA 5: CRIAR AUTOMAÇÃO - PASSO 4 (Revisar)
-       ============================================ -->
-  <div id="screen-create-step4" class="screen">
-    <div class="page-container">
-      <div class="page-header">
-        <div>
-          <button class="btn btn-ghost" onclick="showScreen('screen-create-step3')">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-            Voltar
-          </button>
-        </div>
-      </div>
-      
-      <div class="card" style="max-width: 800px; margin: 0 auto;">
-        <h2 class="heading3 mb-6">Criar nova automação</h2>
-        
-        <!-- Stepper -->
-        <div class="stepper">
-          <div class="stepper-item completed">
-            <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
-            <span class="stepper-label">Produto</span>
-          </div>
-          <div class="stepper-line completed"></div>
-          <div class="stepper-item completed">
-            <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
-            <span class="stepper-label">Canais</span>
-          </div>
-          <div class="stepper-line completed"></div>
-          <div class="stepper-item completed">
-            <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
-            <span class="stepper-label">Cadência</span>
-          </div>
-          <div class="stepper-line completed"></div>
-          <div class="stepper-item active">
-            <div class="stepper-number">4</div>
-            <span class="stepper-label">Revisar</span>
-          </div>
-        </div>
-        
-        <h3 class="heading4 mb-4">Revise sua configuração</h3>
-        <p class="text-muted mb-4">Confira todas as configurações antes de criar a automação.</p>
-        
-        <!-- Summary Cards -->
-        <div class="flex flex-col gap-4">
-          <!-- Produtos (Múltiplos) -->
-          <div class="card" style="background-color: var(--gray-50);">
-            <div class="flex justify-between items-start">
-              <div style="flex: 1;">
-                <div class="text-xs text-gray-500 mb-2">PRODUTOS SELECIONADOS</div>
-                <div class="flex flex-col gap-2">
-                  <div class="flex items-center gap-3 p-2 bg-white rounded border border-gray-200">
-                    <div class="product-thumbnail" style="width: 32px; height: 32px;">
-                      <i data-lucide="package" style="width: 14px; height: 14px;"></i>
-                    </div>
-                    <div style="flex: 1;">
-                      <div class="text-sm font-medium">Mentoria Premium de Vendas</div>
-                      <div class="text-xs text-gray-500">R$ 1.997,00</div>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-3 p-2 bg-white rounded border border-gray-200">
-                    <div class="product-thumbnail" style="width: 32px; height: 32px;">
-                      <i data-lucide="package" style="width: 14px; height: 14px;"></i>
-                    </div>
-                    <div style="flex: 1;">
-                      <div class="text-sm font-medium">E-book: Estratégias de Conversão</div>
-                      <div class="text-xs text-gray-500">R$ 47,00</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-xs text-gray-500 mt-2">2 produtos compartilharão a mesma configuração</div>
-              </div>
-              <button class="btn btn-link btn-sm" onclick="showScreen('screen-create-step1')">Editar</button>
-            </div>
-          </div>
-          
-          <!-- Canais -->
-          <div class="card" style="background-color: var(--gray-50);">
-            <div class="flex justify-between items-start">
-              <div>
-                <div class="text-xs text-gray-500 mb-1">CANAIS DE COMUNICAÇÃO</div>
-                <div class="flex gap-2 mt-2">
-                  <span class="badge badge-success">
-                    <i data-lucide="message-circle" style="width: 12px; height: 12px; margin-right: 4px;"></i>
-                    WhatsApp
-                  </span>
-                  <span class="badge badge-info">
+                <div class="flex gap-2 mt-1">
+                  <span class="badge badge-primary">
                     <i data-lucide="mail" style="width: 12px; height: 12px; margin-right: 4px;"></i>
                     E-mail
                   </span>
                 </div>
               </div>
-              <button class="btn btn-link btn-sm" onclick="showScreen('screen-create-step2')">Editar</button>
             </div>
           </div>
-          
-          <!-- Cadência -->
-          <div class="card" style="background-color: var(--gray-50);">
-            <div class="flex justify-between items-start">
-              <div>
-                <div class="text-xs text-gray-500 mb-1">CADÊNCIA DE MENSAGENS</div>
-                <div class="flex flex-col gap-2 mt-2">
-                  <div class="text-sm text-gray-700">
-                    <strong>1º Follow-up:</strong> 1 hora após abandono (WhatsApp + E-mail)
-                  </div>
-                  <div class="text-sm text-gray-700">
-                    <strong>2º Follow-up:</strong> 24 horas após abandono (WhatsApp)
-                  </div>
-                  <div class="text-sm text-gray-700">
-                    <strong>3º Follow-up:</strong> 72 horas após abandono (E-mail)
-                  </div>
+        </div>
+        
+        <!-- Business rules -->
+        <div class="alert-message alert-message-warning mt-6">
+          <i data-lucide="alert-triangle" class="alert-message-icon"></i>
+          <div class="alert-message-content">
+            <div class="alert-message-title">Atenção</div>
+            <div class="alert-message-description">
+              <strong>RN-CA-01:</strong> Máximo de 3 follow-ups por abandono.<br>
+              <strong>RN-CA-02:</strong> Se o cliente converter, os follow-ups pendentes são cancelados automaticamente.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex justify-between mt-6">
+        <button class="btn btn-outline-gray" onclick="showScreen('screen-step2')">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+          Voltar
+        </button>
+        <button class="btn btn-default" onclick="showScreen('screen-step4')">
+          Continuar
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ============================================
+       TELA 5: CRIAR - PASSO 4 (Revisão)
+       ============================================ -->
+  <div id="screen-step4" class="screen">
+    <div class="page-container">
+      <div class="title-section">
+        <h1 class="title-section-title">Criar nova automação</h1>
+      </div>
+      
+      <!-- Stepper -->
+      <div class="stepper">
+        <div class="stepper-item completed">
+          <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
+          <span class="stepper-label">Produtos</span>
+        </div>
+        <div class="stepper-line completed"></div>
+        <div class="stepper-item completed">
+          <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
+          <span class="stepper-label">Canais</span>
+        </div>
+        <div class="stepper-line completed"></div>
+        <div class="stepper-item completed">
+          <div class="stepper-number"><i data-lucide="check" style="width: 16px; height: 16px;"></i></div>
+          <span class="stepper-label">Cadência</span>
+        </div>
+        <div class="stepper-line completed"></div>
+        <div class="stepper-item active">
+          <div class="stepper-number">4</div>
+          <span class="stepper-label">Revisar</span>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h2 class="heading4 mb-6">Revise sua automação</h2>
+        
+        <!-- Products Summary -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-small font-semibold text-muted-foreground">PRODUTOS SELECIONADOS</h3>
+            <button class="btn btn-link btn-sm" onclick="showScreen('screen-step1')">Editar</button>
+          </div>
+          <div class="box p-4">
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-default">Curso Completo de Marketing Digital</span>
+              <span class="badge badge-default">Mentoria Premium de Vendas</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Channels Summary -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-small font-semibold text-muted-foreground">CANAIS CONFIGURADOS</h3>
+            <button class="btn btn-link btn-sm" onclick="showScreen('screen-step2')">Editar</button>
+          </div>
+          <div class="box p-4">
+            <div class="flex gap-4">
+              <div class="flex items-center gap-2">
+                <div class="channel-icon channel-whatsapp">
+                  <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i>
                 </div>
+                <span class="text-small">WhatsApp</span>
+                <span class="badge badge-success-soft">Ativo</span>
               </div>
-              <button class="btn btn-link btn-sm" onclick="showScreen('screen-create-step3')">Editar</button>
+              <div class="flex items-center gap-2">
+                <div class="channel-icon channel-email">
+                  <i data-lucide="mail" style="width: 16px; height: 16px;"></i>
+                </div>
+                <span class="text-small">E-mail</span>
+                <span class="badge badge-success-soft">Ativo</span>
+              </div>
             </div>
           </div>
         </div>
         
-        <div class="info-box mt-4">
-          <i data-lucide="shield-check" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-          <div class="info-box-content">
-            <strong>Pronto para ativar!</strong> Será criada 1 automação com 2 produtos vinculados. A automação ficará em modo rascunho até você ativá-la.
+        <!-- Cadence Summary -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-small font-semibold text-muted-foreground">CADÊNCIA DE ENVIO</h3>
+            <button class="btn btn-link btn-sm" onclick="showScreen('screen-step3')">Editar</button>
+          </div>
+          <div class="box p-4">
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="badge badge-primary">1º</span>
+                <span class="text-small">1 hora após abandono</span>
+                <span class="text-muted">→</span>
+                <span class="text-small">WhatsApp + E-mail</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="badge badge-primary">2º</span>
+                <span class="text-small">48 horas após 1º follow-up</span>
+                <span class="text-muted">→</span>
+                <span class="text-small">WhatsApp</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="badge badge-primary">3º</span>
+                <span class="text-small">7 dias após 2º follow-up</span>
+                <span class="text-muted">→</span>
+                <span class="text-small">E-mail</span>
+              </div>
+            </div>
           </div>
         </div>
         
-        <div class="flex justify-end gap-3 mt-6">
-          <button class="btn btn-outline" onclick="showScreen('screen-create-step3')">Voltar</button>
-          <button class="btn btn-primary" onclick="createAutomation()">
-            <i data-lucide="check" style="width: 16px; height: 16px;"></i>
-            Criar automação
-          </button>
+        <!-- Attribution Window -->
+        <div class="alert-message alert-message-info">
+          <i data-lucide="clock" class="alert-message-icon"></i>
+          <div class="alert-message-content">
+            <div class="alert-message-title">Janela de atribuição</div>
+            <div class="alert-message-description">
+              <strong>RN-AT-01:</strong> Vendas serão atribuídas ao serviço se ocorrerem em até 168 horas (7 dias) após o envio da última mensagem.
+            </div>
+          </div>
         </div>
+      </div>
+      
+      <div class="flex justify-between mt-6">
+        <button class="btn btn-outline-gray" onclick="showScreen('screen-step3')">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+          Voltar
+        </button>
+        <button class="btn btn-default" onclick="createAutomation()">
+          <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+          Criar automação
+        </button>
       </div>
     </div>
   </div>
@@ -2026,220 +2364,159 @@
        ============================================ -->
   <div id="screen-list" class="screen">
     <div class="page-container">
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Recuperação de Carrinho</h1>
-          <p class="page-description">Gerencie suas automações de recuperação de vendas</p>
+      <div class="flex justify-between items-start mb-6">
+        <div class="title-section" style="margin-bottom: 0;">
+          <h1 class="title-section-title">Recuperação de Carrinho</h1>
+          <p class="title-section-description">Gerencie suas automações de recuperação de carrinho abandonado.</p>
         </div>
-        <button class="btn btn-primary" onclick="showScreen('screen-create-step1')">
+        <button class="btn btn-default" onclick="showScreen('screen-step1')">
           <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
           Nova automação
         </button>
       </div>
       
-      <!-- Metrics Cards -->
+      <!-- KPI Cards -->
       <div class="grid grid-cols-4 gap-4 mb-6">
         <div class="big-number-card">
           <div class="big-number-card-header">
             <span class="big-number-card-title">Valor Recuperado</span>
-            <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
+            <div class="tooltip-wrapper">
+              <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
+              <div class="tooltip-content">Total de vendas atribuídas ao serviço</div>
+            </div>
           </div>
-          <div class="big-number-card-value">R$ 24.890,00</div>
+          <div class="big-number-card-value">R$ 12.450,00</div>
           <div class="big-number-card-subtitle">Últimos 30 dias</div>
         </div>
         
         <div class="big-number-card">
           <div class="big-number-card-header">
             <span class="big-number-card-title">Vendas Recuperadas</span>
-            <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
+            <div class="tooltip-wrapper">
+              <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
+              <div class="tooltip-content">Diretas + Assistidas</div>
+            </div>
           </div>
-          <div class="big-number-card-value success">47</div>
-          <div class="big-number-card-subtitle">Atribuição direta + assistida</div>
+          <div class="big-number-card-value success">24</div>
+          <div class="big-number-card-subtitle">18 diretas, 6 assistidas</div>
         </div>
         
         <div class="big-number-card">
           <div class="big-number-card-header">
             <span class="big-number-card-title">Mensagens Enviadas</span>
-            <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
+            <div class="tooltip-wrapper">
+              <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
+              <div class="tooltip-content">WhatsApp + E-mail</div>
+            </div>
           </div>
-          <div class="big-number-card-value info">1.284</div>
-          <div class="big-number-card-subtitle">WhatsApp + E-mail</div>
+          <div class="big-number-card-value info">342</div>
+          <div class="big-number-card-subtitle">198 WhatsApp, 144 E-mail</div>
         </div>
         
         <div class="big-number-card">
           <div class="big-number-card-header">
             <span class="big-number-card-title">Taxa de Conversão</span>
-            <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
+            <div class="tooltip-wrapper">
+              <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
+              <div class="tooltip-content">Recuperações / Abandonos</div>
+            </div>
           </div>
-          <div class="big-number-card-value">3,66%</div>
-          <div class="big-number-card-subtitle">Meta: 5%</div>
+          <div class="big-number-card-value">7,0%</div>
+          <div class="big-number-card-subtitle">Acima da média (5,2%)</div>
         </div>
       </div>
       
-      <!-- Filters -->
-      <div class="flex gap-4 mb-4">
-        <div class="input-wrapper" style="flex: 1; max-width: 300px;">
-          <input type="text" class="input" placeholder="Buscar automação ou produto...">
-        </div>
-        <select class="select" style="width: 180px;">
-          <option value="">Todos os status</option>
-          <option value="active">Ativas</option>
-          <option value="inactive">Inativas</option>
-          <option value="draft">Rascunho</option>
-        </select>
-      </div>
-      
-      <!-- Data Table - New format with multiple products -->
+      <!-- Automations Table -->
       <div class="data-table-wrapper">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Automação / Produtos</th>
-              <th>Status</th>
+              <th>Grupo de Produtos</th>
               <th>Canais</th>
-              <th>Recuperado</th>
-              <th>Conversão</th>
-              <th style="width: 100px;">Ações</th>
+              <th>Follow-ups</th>
+              <th>Status</th>
+              <th>Recuperações</th>
+              <th>Valor</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
-            <!-- Automação 1: Múltiplos produtos -->
-            <tr onclick="showScreen('screen-details')" style="cursor: pointer;">
+            <tr onclick="showScreen('screen-detail')" style="cursor: pointer;">
               <td>
-                <div class="flex flex-col gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-medium text-gray-500 uppercase">Automação #1</span>
-                    <span class="badge badge-orange" style="font-size: 10px;">2 produtos</span>
-                  </div>
-                  <div class="flex flex-col gap-1">
-                    <div class="flex items-center gap-2">
-                      <div class="product-thumbnail" style="width: 28px; height: 28px; min-width: 28px;">
-                        <i data-lucide="package" style="width: 12px; height: 12px;"></i>
-                      </div>
-                      <div>
-                        <div class="text-sm font-medium">Mentoria Premium de Vendas</div>
-                        <div class="text-xs text-gray-500">R$ 1.997,00</div>
-                      </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                      <div class="product-thumbnail" style="width: 28px; height: 28px; min-width: 28px;">
-                        <i data-lucide="package" style="width: 12px; height: 12px;"></i>
-                      </div>
-                      <div>
-                        <div class="text-sm font-medium">E-book: Estratégias de Conversão</div>
-                        <div class="text-xs text-gray-500">R$ 47,00</div>
-                      </div>
-                    </div>
-                  </div>
+                <div class="font-semibold">Marketing Digital + Mentoria</div>
+                <div class="text-muted text-xs">2 produtos</div>
+              </td>
+              <td>
+                <div class="flex gap-2">
+                  <span class="badge badge-success-soft">WhatsApp</span>
+                  <span class="badge badge-primary">E-mail</span>
                 </div>
               </td>
+              <td>3 mensagens</td>
+              <td><span class="badge badge-success">Ativa</span></td>
+              <td>18</td>
+              <td class="font-semibold">R$ 8.946,00</td>
               <td>
-                <span class="badge badge-success">Ativa</span>
-              </td>
-              <td>
-                <div class="flex gap-1">
-                  <div class="channel-icon channel-whatsapp" style="width: 24px; height: 24px;">
-                    <i data-lucide="message-circle" style="width: 12px; height: 12px;"></i>
-                  </div>
-                  <div class="channel-icon channel-email" style="width: 24px; height: 24px;">
-                    <i data-lucide="mail" style="width: 12px; height: 12px;"></i>
-                  </div>
-                </div>
-              </td>
-              <td class="text-orange font-semibold">R$ 18.970,00</td>
-              <td>4,2%</td>
-              <td>
-                <div class="flex items-center gap-2">
-                  <button class="switch" data-checked="true" onclick="event.stopPropagation(); toggleSwitch(this)">
-                    <span class="switch-thumb"></span>
+                <div class="dropdown">
+                  <button class="btn btn-ghost btn-icon" onclick="event.stopPropagation(); toggleDropdown(this.parentElement)">
+                    <i data-lucide="more-vertical" style="width: 16px; height: 16px;"></i>
                   </button>
+                  <div class="dropdown-content">
+                    <button class="dropdown-item" onclick="event.stopPropagation(); showScreen('screen-detail')">
+                      <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
+                      Ver detalhes
+                    </button>
+                    <button class="dropdown-item" onclick="event.stopPropagation(); showScreen('screen-edit')">
+                      <i data-lucide="pencil" style="width: 16px; height: 16px;"></i>
+                      Editar
+                    </button>
+                    <div class="dropdown-separator"></div>
+                    <button class="dropdown-item dropdown-item-destructive" onclick="event.stopPropagation(); showDeleteModal()">
+                      <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
+                      Excluir
+                    </button>
+                  </div>
                 </div>
               </td>
             </tr>
-            
-            <!-- Automação 2: Produto único -->
             <tr>
               <td>
-                <div class="flex flex-col gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-medium text-gray-500 uppercase">Automação #2</span>
-                    <span class="badge badge-default" style="font-size: 10px;">1 produto</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <div class="product-thumbnail" style="width: 28px; height: 28px; min-width: 28px;">
-                      <i data-lucide="package" style="width: 12px; height: 12px;"></i>
-                    </div>
-                    <div>
-                      <div class="text-sm font-medium">Curso Completo de Marketing Digital</div>
-                      <div class="text-xs text-gray-500">R$ 497,00</div>
-                    </div>
-                  </div>
-                </div>
+                <div class="font-semibold">E-book Conversão</div>
+                <div class="text-muted text-xs">1 produto</div>
               </td>
               <td>
-                <span class="badge badge-success">Ativa</span>
-              </td>
-              <td>
-                <div class="flex gap-1">
-                  <div class="channel-icon channel-whatsapp" style="width: 24px; height: 24px;">
-                    <i data-lucide="message-circle" style="width: 12px; height: 12px;"></i>
-                  </div>
+                <div class="flex gap-2">
+                  <span class="badge badge-primary">E-mail</span>
                 </div>
               </td>
-              <td class="text-orange font-semibold">R$ 5.920,00</td>
-              <td>3,1%</td>
+              <td>2 mensagens</td>
+              <td><span class="badge badge-success">Ativa</span></td>
+              <td>6</td>
+              <td class="font-semibold">R$ 282,00</td>
               <td>
-                <div class="flex items-center gap-2">
-                  <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
-                    <span class="switch-thumb"></span>
-                  </button>
-                </div>
+                <button class="btn btn-ghost btn-icon">
+                  <i data-lucide="more-vertical" style="width: 16px; height: 16px;"></i>
+                </button>
               </td>
             </tr>
-            
-            <!-- Automação 3: Múltiplos produtos (inativa) -->
             <tr>
               <td>
-                <div class="flex flex-col gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-medium text-gray-500 uppercase">Automação #3</span>
-                    <span class="badge badge-default" style="font-size: 10px;">3 produtos</span>
-                  </div>
-                  <div class="flex flex-col gap-1">
-                    <div class="flex items-center gap-2">
-                      <div class="product-thumbnail" style="width: 28px; height: 28px; min-width: 28px;">
-                        <i data-lucide="package" style="width: 12px; height: 12px;"></i>
-                      </div>
-                      <div>
-                        <div class="text-sm font-medium">Comunidade VIP - Acesso Anual</div>
-                        <div class="text-xs text-gray-500">R$ 997,00/ano</div>
-                      </div>
-                    </div>
-                    <div class="flex items-center gap-2 text-gray-400">
-                      <i data-lucide="plus" style="width: 12px; height: 12px; margin-left: 8px;"></i>
-                      <span class="text-xs">mais 2 produtos</span>
-                    </div>
-                  </div>
-                </div>
+                <div class="font-semibold">Masterclass Instagram</div>
+                <div class="text-muted text-xs">1 produto</div>
               </td>
               <td>
-                <span class="badge badge-default">Inativa</span>
-              </td>
-              <td>
-                <div class="flex gap-1">
-                  <div class="channel-icon channel-email" style="width: 24px; height: 24px;">
-                    <i data-lucide="mail" style="width: 12px; height: 12px;"></i>
-                  </div>
+                <div class="flex gap-2">
+                  <span class="badge badge-success-soft">WhatsApp</span>
                 </div>
               </td>
-              <td class="text-gray-500">R$ 0,00</td>
-              <td>-</td>
+              <td>1 mensagem</td>
+              <td><span class="badge badge-warning">Pausada</span></td>
+              <td>0</td>
+              <td class="font-semibold">R$ 0,00</td>
               <td>
-                <div class="flex items-center gap-2">
-                  <button class="switch" data-checked="false" onclick="toggleSwitch(this)">
-                    <span class="switch-thumb"></span>
-                  </button>
-                </div>
+                <button class="btn btn-ghost btn-icon">
+                  <i data-lucide="more-vertical" style="width: 16px; height: 16px;"></i>
+                </button>
               </td>
             </tr>
           </tbody>
@@ -2249,334 +2526,156 @@
   </div>
   
   <!-- ============================================
-       TELA 7: DETALHES DA AUTOMAÇÃO (Múltiplos Produtos)
+       TELA 7: DETALHES DA AUTOMAÇÃO
        ============================================ -->
-  <div id="screen-details" class="screen">
+  <div id="screen-detail" class="screen">
     <div class="page-container">
-      <div class="page-header">
+      <div class="flex items-center gap-2 mb-4">
+        <button class="btn btn-ghost btn-sm" onclick="showScreen('screen-list')">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+        </button>
+        <span class="text-muted">Recuperação de Carrinho</span>
+        <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: var(--gray-400);"></i>
+        <span>Marketing Digital + Mentoria</span>
+      </div>
+      
+      <div class="flex justify-between items-start mb-6">
         <div>
-          <button class="btn btn-ghost mb-2" onclick="showScreen('screen-list')">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-            Voltar para lista
-          </button>
-          <div class="flex items-center gap-3">
-            <h1 class="page-title">Automação #1</h1>
-            <span class="badge badge-orange">2 produtos</span>
-          </div>
-          <p class="page-description">Automação de recuperação de carrinho abandonado</p>
+          <h1 class="heading3">Marketing Digital + Mentoria</h1>
+          <p class="text-muted mt-1">2 produtos • Criada em 15/12/2024</p>
         </div>
-        <div class="flex items-center gap-3">
-          <div class="flex items-center gap-2">
-            <span class="text-sm text-gray-600">Status:</span>
-            <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
-              <span class="switch-thumb"></span>
-            </button>
-            <span class="badge badge-success">Ativa</span>
-          </div>
-          <button class="btn btn-outline" onclick="showScreen('screen-edit')">
+        <div class="flex gap-2">
+          <button class="btn btn-outline-gray" onclick="showScreen('screen-edit')">
             <i data-lucide="pencil" style="width: 16px; height: 16px;"></i>
             Editar
           </button>
-          <button class="btn btn-ghost text-error" onclick="openDeleteModal()">
-            <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
+          <button class="btn btn-default">
+            <span class="badge badge-success">Ativa</span>
           </button>
-        </div>
-      </div>
-      
-      <!-- Products Card -->
-      <div class="card mb-6">
-        <div class="card-header">
-          <h4 class="card-title">Produtos vinculados</h4>
-          <button class="btn btn-link btn-sm" onclick="showScreen('screen-edit')">
-            <i data-lucide="pencil" style="width: 14px; height: 14px;"></i>
-            Gerenciar produtos
-          </button>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-md">
-            <div class="product-thumbnail" style="width: 40px; height: 40px;">
-              <i data-lucide="package" style="width: 18px; height: 18px;"></i>
-            </div>
-            <div style="flex: 1;">
-              <div class="font-medium">Mentoria Premium de Vendas</div>
-              <div class="text-sm text-gray-500">R$ 1.997,00</div>
-            </div>
-            <div class="text-right">
-              <div class="text-sm font-semibold text-orange">R$ 15.976,00</div>
-              <div class="text-xs text-gray-500">recuperado</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-md">
-            <div class="product-thumbnail" style="width: 40px; height: 40px;">
-              <i data-lucide="package" style="width: 18px; height: 18px;"></i>
-            </div>
-            <div style="flex: 1;">
-              <div class="font-medium">E-book: Estratégias de Conversão</div>
-              <div class="text-sm text-gray-500">R$ 47,00</div>
-            </div>
-            <div class="text-right">
-              <div class="text-sm font-semibold text-orange">R$ 2.994,00</div>
-              <div class="text-xs text-gray-500">recuperado</div>
-            </div>
-          </div>
         </div>
       </div>
       
       <!-- Tabs -->
       <div class="tabs-list mb-6">
-        <button class="tabs-trigger" data-active="true" onclick="switchTab(this, 'tab-metrics')">Métricas</button>
-        <button class="tabs-trigger" onclick="switchTab(this, 'tab-config')">Configuração</button>
-        <button class="tabs-trigger" onclick="switchTab(this, 'tab-history')">Histórico</button>
+        <button class="tabs-trigger" data-active="true">Desempenho</button>
+        <button class="tabs-trigger" data-active="false">Configuração</button>
+        <button class="tabs-trigger" data-active="false">Histórico</button>
       </div>
       
-      <!-- Tab: Métricas -->
-      <div id="tab-metrics" class="tabs-content">
-        <!-- Period Filter -->
-        <div class="flex justify-between items-center mb-4">
-          <h3 class="heading4">Desempenho da automação</h3>
-          <select class="select" style="width: 180px;">
-            <option value="7">Últimos 7 dias</option>
-            <option value="30" selected>Últimos 30 dias</option>
-            <option value="90">Últimos 90 dias</option>
-          </select>
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="big-number-card">
+          <div class="big-number-card-header">
+            <span class="big-number-card-title">Valor Recuperado</span>
+          </div>
+          <div class="big-number-card-value">R$ 8.946,00</div>
+          <div class="big-number-card-subtitle">Últimos 30 dias</div>
         </div>
         
-        <!-- Metrics Grid -->
-        <div class="grid grid-cols-4 gap-4 mb-6">
-          <div class="big-number-card">
-            <div class="big-number-card-header">
-              <span class="big-number-card-title">Valor Recuperado</span>
-              <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;" title="TPV atribuído ao serviço (direto + assistido)"></i>
-            </div>
-            <div class="big-number-card-value">R$ 18.970,00</div>
-            <div class="big-number-card-subtitle">↑ 23% vs período anterior</div>
+        <div class="big-number-card">
+          <div class="big-number-card-header">
+            <span class="big-number-card-title">Vendas Recuperadas</span>
           </div>
-          
-          <div class="big-number-card">
-            <div class="big-number-card-header">
-              <span class="big-number-card-title">Vendas Atribuídas</span>
-              <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
-            </div>
-            <div class="big-number-card-value success">32</div>
-            <div class="big-number-card-subtitle">24 diretas + 8 assistidas</div>
-          </div>
-          
-          <div class="big-number-card">
-            <div class="big-number-card-header">
-              <span class="big-number-card-title">Carrinhos Abandonados</span>
-              <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
-            </div>
-            <div class="big-number-card-value info">762</div>
-            <div class="big-number-card-subtitle">Elegíveis para recuperação</div>
-          </div>
-          
-          <div class="big-number-card">
-            <div class="big-number-card-header">
-              <span class="big-number-card-title">Taxa de Conversão</span>
-              <i data-lucide="info" class="big-number-card-icon" style="width: 16px; height: 16px;"></i>
-            </div>
-            <div class="big-number-card-value">4,2%</div>
-            <div class="big-number-card-subtitle">Acima da média (3,5%)</div>
-          </div>
+          <div class="big-number-card-value success">18</div>
+          <div class="big-number-card-subtitle">12 diretas, 6 assistidas</div>
         </div>
         
-        <!-- Channel Breakdown -->
-        <div class="card mb-6">
-          <h4 class="card-title mb-4">Desempenho por Canal</h4>
-          <div class="grid grid-cols-2 gap-4">
-            <!-- WhatsApp -->
-            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-md">
-              <div class="channel-icon channel-whatsapp" style="width: 48px; height: 48px;">
-                <i data-lucide="message-circle" style="width: 24px; height: 24px;"></i>
-              </div>
-              <div class="flex-1">
-                <div class="font-semibold text-gray-900">WhatsApp</div>
-                <div class="grid grid-cols-3 gap-4 mt-2">
-                  <div>
-                    <div class="text-xs text-gray-500">Enviadas</div>
-                    <div class="font-semibold">892</div>
-                  </div>
-                  <div>
-                    <div class="text-xs text-gray-500">Abertas</div>
-                    <div class="font-semibold">743 (83%)</div>
-                  </div>
-                  <div>
-                    <div class="text-xs text-gray-500">Cliques</div>
-                    <div class="font-semibold">156 (17%)</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Email -->
-            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-md">
-              <div class="channel-icon channel-email" style="width: 48px; height: 48px;">
-                <i data-lucide="mail" style="width: 24px; height: 24px;"></i>
-              </div>
-              <div class="flex-1">
-                <div class="font-semibold text-gray-900">E-mail</div>
-                <div class="grid grid-cols-3 gap-4 mt-2">
-                  <div>
-                    <div class="text-xs text-gray-500">Enviados</div>
-                    <div class="font-semibold">762</div>
-                  </div>
-                  <div>
-                    <div class="text-xs text-gray-500">Abertos</div>
-                    <div class="font-semibold">289 (38%)</div>
-                  </div>
-                  <div>
-                    <div class="text-xs text-gray-500">Cliques</div>
-                    <div class="font-semibold">67 (9%)</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="big-number-card">
+          <div class="big-number-card-header">
+            <span class="big-number-card-title">Mensagens Enviadas</span>
           </div>
+          <div class="big-number-card-value info">156</div>
+          <div class="big-number-card-subtitle">Este mês</div>
         </div>
         
-        <!-- Attribution Info -->
-        <div class="info-box">
-          <i data-lucide="info" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-          <div class="info-box-content">
-            <strong>Sobre atribuição:</strong> Vendas são atribuídas ao serviço dentro de 168 horas (7 dias) após a última interação. 
-            <strong>Atribuição direta:</strong> cliente clicou no link da mensagem. 
-            <strong>Atribuição assistida:</strong> cliente recebeu mensagem mas converteu por outro caminho.
+        <div class="big-number-card">
+          <div class="big-number-card-header">
+            <span class="big-number-card-title">Taxa de Conversão</span>
           </div>
+          <div class="big-number-card-value">11,5%</div>
+          <div class="big-number-card-subtitle">Acima da média</div>
         </div>
       </div>
       
-      <!-- Tab: Configuração (hidden by default) -->
-      <div id="tab-config" class="tabs-content hidden">
-        <div class="card mb-4">
-          <h4 class="card-title mb-4">Canais Configurados</h4>
-          <div class="flex flex-col gap-4">
-            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-md">
-              <div class="flex items-center gap-3">
-                <div class="channel-icon channel-whatsapp">
-                  <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
-                </div>
-                <div>
-                  <div class="font-semibold">WhatsApp</div>
-                  <div class="text-sm text-gray-500">+55 11 99999-8888</div>
-                </div>
-              </div>
-              <span class="badge badge-success">Ativo</span>
+      <!-- Products Section -->
+      <div class="card mb-6">
+        <div class="card-header">
+          <h3 class="card-title">Produtos vinculados</h3>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-md">
+            <div class="product-thumbnail" style="width: 48px; height: 48px;">
+              <i data-lucide="book-open" style="width: 20px; height: 20px;"></i>
             </div>
-            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-md">
-              <div class="flex items-center gap-3">
-                <div class="channel-icon channel-email">
-                  <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
-                </div>
-                <div>
-                  <div class="font-semibold">E-mail</div>
-                  <div class="text-sm text-gray-500">contato@meudominio.com.br</div>
-                </div>
-              </div>
-              <span class="badge badge-success">Ativo</span>
+            <div class="flex-1">
+              <div class="font-semibold">Curso Completo de Marketing Digital</div>
+              <div class="text-muted text-xs">R$ 497,00</div>
+            </div>
+            <div class="text-right">
+              <div class="font-semibold text-orange-500">R$ 4.473,00</div>
+              <div class="text-muted text-xs">9 vendas recuperadas</div>
             </div>
           </div>
-        </div>
-        
-        <div class="card">
-          <h4 class="card-title mb-4">Cadência de Mensagens</h4>
-          <div class="cadence-timeline">
-            <div class="cadence-item">
-              <div class="cadence-item-header">
-                <div class="cadence-item-title">1º Follow-up</div>
-                <span class="cadence-item-time">1 hora após abandono</span>
-              </div>
-              <div class="cadence-channels">
-                <span class="badge badge-success">WhatsApp</span>
-                <span class="badge badge-info">E-mail</span>
-              </div>
+          <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-md">
+            <div class="product-thumbnail" style="width: 48px; height: 48px;">
+              <i data-lucide="users" style="width: 20px; height: 20px;"></i>
             </div>
-            <div class="cadence-item">
-              <div class="cadence-item-header">
-                <div class="cadence-item-title">2º Follow-up</div>
-                <span class="cadence-item-time">24 horas após abandono</span>
-              </div>
-              <div class="cadence-channels">
-                <span class="badge badge-success">WhatsApp</span>
-              </div>
+            <div class="flex-1">
+              <div class="font-semibold">Mentoria Premium de Vendas</div>
+              <div class="text-muted text-xs">R$ 1.997,00</div>
             </div>
-            <div class="cadence-item">
-              <div class="cadence-item-header">
-                <div class="cadence-item-title">3º Follow-up</div>
-                <span class="cadence-item-time">72 horas após abandono</span>
-              </div>
-              <div class="cadence-channels">
-                <span class="badge badge-info">E-mail</span>
-              </div>
+            <div class="text-right">
+              <div class="font-semibold text-orange-500">R$ 4.473,00</div>
+              <div class="text-muted text-xs">9 vendas recuperadas</div>
             </div>
           </div>
         </div>
       </div>
       
-      <!-- Tab: Histórico (hidden by default) -->
-      <div id="tab-history" class="tabs-content hidden">
-        <div class="data-table-wrapper">
+      <!-- Channel Performance -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Desempenho por canal</h3>
+        </div>
+        <div class="data-table-wrapper" style="border: none;">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Data/Hora</th>
-                <th>Cliente</th>
                 <th>Canal</th>
-                <th>Follow-up</th>
-                <th>Status</th>
+                <th>Enviadas</th>
+                <th>Abertas</th>
+                <th>Cliques</th>
+                <th>Conversões</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>23/12/2024 14:32</td>
                 <td>
-                  <div class="truncate" style="max-width: 200px;">maria.silva@email.com</div>
-                </td>
-                <td>
-                  <div class="channel-icon channel-whatsapp" style="width: 24px; height: 24px;">
-                    <i data-lucide="message-circle" style="width: 12px; height: 12px;"></i>
+                  <div class="flex items-center gap-2">
+                    <div class="channel-icon channel-whatsapp">
+                      <i data-lucide="message-circle" style="width: 14px; height: 14px;"></i>
+                    </div>
+                    WhatsApp
                   </div>
                 </td>
-                <td>1º</td>
-                <td><span class="badge badge-success">Converteu</span></td>
+                <td>98</td>
+                <td>94 (95,9%)</td>
+                <td>45 (45,9%)</td>
+                <td>14</td>
               </tr>
               <tr>
-                <td>23/12/2024 13:15</td>
                 <td>
-                  <div class="truncate" style="max-width: 200px;">joao.santos@email.com</div>
-                </td>
-                <td>
-                  <div class="channel-icon channel-email" style="width: 24px; height: 24px;">
-                    <i data-lucide="mail" style="width: 12px; height: 12px;"></i>
+                  <div class="flex items-center gap-2">
+                    <div class="channel-icon channel-email">
+                      <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
+                    </div>
+                    E-mail
                   </div>
                 </td>
-                <td>2º</td>
-                <td><span class="badge badge-info">Enviado</span></td>
-              </tr>
-              <tr>
-                <td>23/12/2024 12:45</td>
-                <td>
-                  <div class="truncate" style="max-width: 200px;">ana.costa@email.com</div>
-                </td>
-                <td>
-                  <div class="channel-icon channel-whatsapp" style="width: 24px; height: 24px;">
-                    <i data-lucide="message-circle" style="width: 12px; height: 12px;"></i>
-                  </div>
-                </td>
-                <td>1º</td>
-                <td><span class="badge badge-warning">Abriu</span></td>
-              </tr>
-              <tr>
-                <td>23/12/2024 11:20</td>
-                <td>
-                  <div class="truncate" style="max-width: 200px;">pedro.oliveira@email.com</div>
-                </td>
-                <td>
-                  <div class="channel-icon channel-email" style="width: 24px; height: 24px;">
-                    <i data-lucide="mail" style="width: 12px; height: 12px;"></i>
-                  </div>
-                </td>
-                <td>3º</td>
-                <td><span class="badge badge-default">Não abriu</span></td>
+                <td>58</td>
+                <td>32 (55,2%)</td>
+                <td>18 (31,0%)</td>
+                <td>4</td>
               </tr>
             </tbody>
           </table>
@@ -2590,28 +2689,31 @@
        ============================================ -->
   <div id="screen-edit" class="screen">
     <div class="page-container">
-      <div class="page-header">
-        <div>
-          <button class="btn btn-ghost" onclick="showScreen('screen-details')">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-            Cancelar edição
-          </button>
-        </div>
+      <div class="flex items-center gap-2 mb-4">
+        <button class="btn btn-ghost btn-sm" onclick="showScreen('screen-detail')">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+        </button>
+        <span class="text-muted">Marketing Digital + Mentoria</span>
+        <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: var(--gray-400);"></i>
+        <span>Editar</span>
       </div>
       
-      <div class="card" style="max-width: 800px; margin: 0 auto;">
-        <h2 class="heading3 mb-6">Editar automação</h2>
-        <p class="text-muted mb-6">Mentoria Premium de Vendas</p>
+      <div class="title-section">
+        <h1 class="title-section-title">Editar automação</h1>
+      </div>
+      
+      <div class="card mb-6">
+        <h2 class="heading4 mb-4">Canais de comunicação</h2>
         
-        <!-- WhatsApp Channel -->
-        <div class="card mb-4" style="border-color: var(--success);">
-          <div class="flex justify-between items-center mb-4">
+        <!-- WhatsApp -->
+        <div class="border rounded-lg p-4 mb-4">
+          <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-3">
               <div class="channel-icon channel-whatsapp">
                 <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
               </div>
               <div>
-                <div class="font-semibold text-gray-900">WhatsApp</div>
+                <div class="font-semibold">WhatsApp</div>
               </div>
             </div>
             <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
@@ -2620,20 +2722,26 @@
           </div>
           
           <div class="input-wrapper">
-            <label class="input-label">Número de telefone <span class="required">*</span></label>
-            <input type="text" class="input" value="+55 11 99999-8888">
+            <label class="input-label">Mensagem</label>
+            <textarea class="textarea" rows="4">Olá {nome}! 👋
+
+Notamos que você deixou alguns itens no carrinho. Que tal finalizar sua compra?
+
+🛒 {produto} - {valor}
+
+Clique aqui para continuar: {link}</textarea>
           </div>
         </div>
         
-        <!-- Email Channel -->
-        <div class="card mb-6" style="border-color: var(--info);">
-          <div class="flex justify-between items-center mb-4">
+        <!-- Email -->
+        <div class="border rounded-lg p-4">
+          <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-3">
               <div class="channel-icon channel-email">
                 <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
               </div>
               <div>
-                <div class="font-semibold text-gray-900">E-mail</div>
+                <div class="font-semibold">E-mail</div>
               </div>
             </div>
             <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
@@ -2641,103 +2749,29 @@
             </button>
           </div>
           
-          <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-4">
             <div class="input-wrapper">
-              <label class="input-label">E-mail remetente <span class="required">*</span></label>
-              <input type="email" class="input" value="contato@meudominio.com.br">
+              <label class="input-label">Assunto</label>
+              <input type="text" class="input" value="Você esqueceu algo no carrinho! 🛒">
             </div>
             <div class="input-wrapper">
-              <label class="input-label">Nome do remetente</label>
-              <input type="text" class="input" value="Equipe Voomp">
+              <label class="input-label">Corpo do e-mail</label>
+              <textarea class="textarea" rows="4">Olá {nome},
+
+Percebemos que você deixou o produto "{produto}" no carrinho.</textarea>
             </div>
           </div>
         </div>
-        
-        <!-- Cadence -->
-        <h4 class="heading4 mb-4">Cadência de mensagens</h4>
-        
-        <div class="cadence-timeline mb-6">
-          <div class="cadence-item">
-            <div class="cadence-item-header">
-              <div class="cadence-item-title">1º Follow-up</div>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-              <div class="input-wrapper">
-                <label class="input-label">Tempo após abandono</label>
-                <select class="select">
-                  <option value="30">30 minutos</option>
-                  <option value="60" selected>1 hora</option>
-                  <option value="120">2 horas</option>
-                </select>
-              </div>
-              <div class="input-wrapper">
-                <label class="input-label">Canais</label>
-                <div class="cadence-channels" style="margin-top: 8px;">
-                  <span class="badge badge-success">WhatsApp</span>
-                  <span class="badge badge-info">E-mail</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="cadence-item">
-            <div class="cadence-item-header">
-              <div class="cadence-item-title">2º Follow-up</div>
-              <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
-                <span class="switch-thumb"></span>
-              </button>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-              <div class="input-wrapper">
-                <label class="input-label">Tempo após abandono</label>
-                <select class="select">
-                  <option value="12">12 horas</option>
-                  <option value="24" selected>24 horas</option>
-                  <option value="48">48 horas</option>
-                </select>
-              </div>
-              <div class="input-wrapper">
-                <label class="input-label">Canais</label>
-                <div class="cadence-channels" style="margin-top: 8px;">
-                  <span class="badge badge-success">WhatsApp</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="cadence-item">
-            <div class="cadence-item-header">
-              <div class="cadence-item-title">3º Follow-up</div>
-              <button class="switch" data-checked="true" onclick="toggleSwitch(this)">
-                <span class="switch-thumb"></span>
-              </button>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-              <div class="input-wrapper">
-                <label class="input-label">Tempo após abandono</label>
-                <select class="select">
-                  <option value="48">48 horas</option>
-                  <option value="72" selected>72 horas</option>
-                  <option value="168">7 dias</option>
-                </select>
-              </div>
-              <div class="input-wrapper">
-                <label class="input-label">Canais</label>
-                <div class="cadence-channels" style="margin-top: 8px;">
-                  <span class="badge badge-info">E-mail</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="flex justify-end gap-3">
-          <button class="btn btn-outline" onclick="showScreen('screen-details')">Cancelar</button>
-          <button class="btn btn-primary" onclick="saveAutomation()">
-            <i data-lucide="check" style="width: 16px; height: 16px;"></i>
-            Salvar alterações
-          </button>
-        </div>
+      </div>
+      
+      <div class="flex justify-between">
+        <button class="btn btn-outline-gray" onclick="showScreen('screen-detail')">
+          Cancelar
+        </button>
+        <button class="btn btn-default" onclick="saveChanges()">
+          <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+          Salvar alterações
+        </button>
       </div>
     </div>
   </div>
@@ -2746,24 +2780,21 @@
        MODAL: CONFIRMAÇÃO DE EXCLUSÃO
        ============================================ -->
   <div id="delete-modal" class="dialog-overlay">
-    <div class="dialog" style="position: relative;">
-      <button class="dialog-close" onclick="closeDeleteModal()">
-        <i data-lucide="x" style="width: 16px; height: 16px;"></i>
-      </button>
+    <div class="dialog">
       <div class="dialog-header">
-        <h3 class="dialog-title">Excluir automação?</h3>
+        <div class="flex items-center gap-3 mb-2">
+          <div style="width: 40px; height: 40px; background-color: var(--error-soft-bg); border-radius: 9999px; display: flex; align-items: center; justify-content: center;">
+            <i data-lucide="alert-triangle" style="width: 20px; height: 20px; color: var(--error-soft-text);"></i>
+          </div>
+          <h2 class="dialog-title">Excluir automação?</h2>
+        </div>
         <p class="dialog-description">
-          Esta ação não pode ser desfeita. Todos os dados de desempenho desta automação serão perdidos.
+          Esta ação não pode ser desfeita. A automação "Marketing Digital + Mentoria" será permanentemente excluída e todos os envios programados serão cancelados.
         </p>
       </div>
-      <div class="info-box warning-box">
-        <i data-lucide="alert-triangle" class="info-box-icon" style="width: 20px; height: 20px;"></i>
-        <div class="info-box-content">
-          <strong>Atenção:</strong> Mensagens já agendadas serão canceladas e não serão enviadas.
-        </div>
-      </div>
+      
       <div class="dialog-footer">
-        <button class="btn btn-outline" onclick="closeDeleteModal()">Cancelar</button>
+        <button class="btn btn-outline-gray" onclick="hideDeleteModal()">Cancelar</button>
         <button class="btn btn-destructive" onclick="deleteAutomation()">
           <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
           Excluir automação
@@ -2773,30 +2804,16 @@
   </div>
   
   <!-- ============================================
-       TOAST NOTIFICATION
-       ============================================ -->
-  <div id="toast" class="toast toast-success">
-    <i data-lucide="check-circle" class="toast-icon" style="width: 20px; height: 20px;"></i>
-    <div class="toast-content">
-      <div class="toast-title">Sucesso!</div>
-      <div class="toast-message">Automação criada com sucesso.</div>
-    </div>
-    <button onclick="hideToast()" style="background: none; border: none; cursor: pointer; padding: 4px;">
-      <i data-lucide="x" style="width: 16px; height: 16px; color: var(--gray-400);"></i>
-    </button>
-  </div>
-  
-  <!-- ============================================
-       NAVEGAÇÃO ENTRE TELAS (Demo)
+       NAVEGAÇÃO DO PROTÓTIPO
        ============================================ -->
   <nav class="screen-nav">
     <button class="screen-nav-btn active" onclick="showScreen('screen-empty')">Vazio</button>
-    <button class="screen-nav-btn" onclick="showScreen('screen-create-step1')">Criar 1</button>
-    <button class="screen-nav-btn" onclick="showScreen('screen-create-step2')">Criar 2</button>
-    <button class="screen-nav-btn" onclick="showScreen('screen-create-step3')">Criar 3</button>
-    <button class="screen-nav-btn" onclick="showScreen('screen-create-step4')">Criar 4</button>
+    <button class="screen-nav-btn" onclick="showScreen('screen-step1')">Passo 1</button>
+    <button class="screen-nav-btn" onclick="showScreen('screen-step2')">Passo 2</button>
+    <button class="screen-nav-btn" onclick="showScreen('screen-step3')">Passo 3</button>
+    <button class="screen-nav-btn" onclick="showScreen('screen-step4')">Passo 4</button>
     <button class="screen-nav-btn" onclick="showScreen('screen-list')">Lista</button>
-    <button class="screen-nav-btn" onclick="showScreen('screen-details')">Detalhes</button>
+    <button class="screen-nav-btn" onclick="showScreen('screen-detail')">Detalhes</button>
     <button class="screen-nav-btn" onclick="showScreen('screen-edit')">Editar</button>
   </nav>
   
@@ -2806,27 +2823,22 @@
     
     // Screen navigation
     function showScreen(screenId) {
-      // Hide all screens
-      document.querySelectorAll('.screen').forEach(screen => {
-        screen.classList.remove('active');
-      });
-      
-      // Show target screen
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.screen-nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(screenId).classList.add('active');
       
-      // Update nav buttons
-      document.querySelectorAll('.screen-nav-btn').forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.getAttribute('onclick').includes(screenId)) {
-          btn.classList.add('active');
-        }
-      });
+      const navBtns = document.querySelectorAll('.screen-nav-btn');
+      const screens = ['screen-empty', 'screen-step1', 'screen-step2', 'screen-step3', 'screen-step4', 'screen-list', 'screen-detail', 'screen-edit'];
+      const index = screens.indexOf(screenId);
+      if (index >= 0 && navBtns[index]) {
+        navBtns[index].classList.add('active');
+      }
       
-      // Re-initialize icons for new screen
+      // Re-init icons
       lucide.createIcons();
       
-      // Scroll to top
-      window.scrollTo(0, 0);
+      // Close any open dropdowns
+      document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
     }
     
     // Toggle switch
@@ -2835,118 +2847,150 @@
       element.setAttribute('data-checked', !isChecked);
     }
     
-    // Update WhatsApp preview in real-time
-    function updateWhatsAppPreview() {
-      const producerName = document.getElementById('wa-producer-name')?.value || 'Nome do(a) Produtor(a)';
-      const contact = document.getElementById('wa-contact')?.value || 'Email ou telefone para conversa no WhatsApp';
-      
-      const previewName = document.getElementById('wa-preview-name');
-      const previewProducer = document.getElementById('wa-preview-producer');
-      const previewContact = document.getElementById('wa-preview-contact');
-      
-      if (previewName) previewName.textContent = producerName || 'Produtor(a)';
-      if (previewProducer) previewProducer.textContent = producerName || 'Nome do(a) Produtor(a)';
-      if (previewContact) previewContact.textContent = contact || 'Email ou telefone para conversa no WhatsApp';
+    // Toggle dropdown
+    function toggleDropdown(element) {
+      element.classList.toggle('open');
     }
     
-    // Multiple product selection functions
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+      }
+    });
+    
+    // Product selection
+    function toggleProduct(element) {
+      if (element.classList.contains('disabled')) return;
+      element.classList.toggle('selected');
+      updateSelectedCount();
+    }
+    
+    function toggleSelectAll() {
+      const checkbox = document.getElementById('selectAllCheckbox');
+      const isChecked = checkbox.getAttribute('data-checked') === 'true';
+      checkbox.setAttribute('data-checked', !isChecked);
+      
+      const cards = document.querySelectorAll('.product-select-card:not(.disabled)');
+      cards.forEach(card => {
+        if (!isChecked) {
+          card.classList.add('selected');
+        } else {
+          card.classList.remove('selected');
+        }
+      });
+      
+      updateSelectedCount();
+    }
+    
     function updateSelectedCount() {
-      const checkboxes = document.querySelectorAll('#product-list .product-checkbox-input');
-      const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const selected = document.querySelectorAll('.product-select-card.selected').length;
+      document.getElementById('selectedCount').textContent = `${selected} selecionados`;
+      document.getElementById('selectedCountFooter').textContent = `${selected} produtos selecionados`;
       
-      const countBadge = document.getElementById('selected-count');
-      const summaryText = document.getElementById('selection-summary');
-      const continueBtn = document.getElementById('continue-btn');
-      const selectAllCheckbox = document.getElementById('select-all-products');
-      
-      if (countBadge) countBadge.textContent = `${checkedCount} selecionados`;
-      if (summaryText) summaryText.textContent = `${checkedCount} produto${checkedCount !== 1 ? 's' : ''} selecionado${checkedCount !== 1 ? 's' : ''}`;
-      if (continueBtn) continueBtn.disabled = checkedCount === 0;
-      
-      // Update "select all" checkbox state
+      // Update select all checkbox
+      const totalEligible = document.querySelectorAll('.product-select-card:not(.disabled)').length;
+      const selectAllCheckbox = document.getElementById('selectAllCheckbox');
       if (selectAllCheckbox) {
-        selectAllCheckbox.checked = checkedCount === checkboxes.length;
-        selectAllCheckbox.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
+        selectAllCheckbox.setAttribute('data-checked', selected === totalEligible ? 'true' : 'false');
+      }
+      
+      lucide.createIcons();
+    }
+    
+    // WhatsApp preview
+    function updateWhatsAppPreview() {
+      const senderName = document.getElementById('senderName')?.value || 'Voomp Store';
+      const message = document.getElementById('whatsappMessage')?.value || '';
+      
+      document.getElementById('previewSenderName').textContent = senderName;
+      
+      // Parse message with variables
+      let html = message
+        .replace(/\{nome\}/g, '<span class="highlight">João</span>')
+        .replace(/\{produto\}/g, '<span class="highlight">Curso de Marketing Digital</span>')
+        .replace(/\{valor\}/g, '<span class="highlight">R$ 497,00</span>')
+        .replace(/\{link\}/g, '<span class="link">vfrm.cc/xyz123</span>')
+        .replace(/\{cupom\}/g, '<span class="highlight">VOLTE10</span>')
+        .replace(/\n/g, '<br>');
+      
+      html += '<div class="whatsapp-time">12:34 ✓✓</div>';
+      
+      document.getElementById('previewBubble').innerHTML = html;
+    }
+    
+    function insertVariable(variable) {
+      const textarea = document.getElementById('whatsappMessage');
+      if (textarea) {
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const text = textarea.value;
+        textarea.value = text.substring(0, start) + variable + text.substring(end);
+        textarea.focus();
+        textarea.selectionStart = textarea.selectionEnd = start + variable.length;
+        updateWhatsAppPreview();
       }
     }
     
-    function toggleSelectAll(selectAllCheckbox) {
-      const checkboxes = document.querySelectorAll('#product-list .product-checkbox-input');
-      checkboxes.forEach(cb => cb.checked = selectAllCheckbox.checked);
-      updateSelectedCount();
-    }
-    
-    // Initialize product selection count on page load
-    document.addEventListener('DOMContentLoaded', function() {
-      updateSelectedCount();
-    });
-    
-    // Select product
-    function selectProduct(element) {
-      document.querySelectorAll('.product-select-card').forEach(card => {
-        card.classList.remove('selected');
-      });
-      element.classList.add('selected');
-    }
-    
-    // Switch tabs
-    function switchTab(element, tabId) {
-      // Update triggers
-      element.parentElement.querySelectorAll('.tabs-trigger').forEach(trigger => {
-        trigger.setAttribute('data-active', 'false');
-      });
-      element.setAttribute('data-active', 'true');
-      
-      // Update content
-      document.querySelectorAll('.tabs-content').forEach(content => {
-        content.classList.add('hidden');
-      });
-      document.getElementById(tabId).classList.remove('hidden');
-    }
-    
     // Modal functions
-    function openDeleteModal() {
+    function showDeleteModal() {
       document.getElementById('delete-modal').classList.add('open');
     }
     
-    function closeDeleteModal() {
+    function hideDeleteModal() {
       document.getElementById('delete-modal').classList.remove('open');
     }
     
-    // Toast functions
-    function showToast(type, title, message) {
-      const toast = document.getElementById('toast');
-      toast.className = `toast toast-${type} show`;
-      toast.querySelector('.toast-title').textContent = title;
-      toast.querySelector('.toast-message').textContent = message;
-      
-      setTimeout(() => {
-        hideToast();
-      }, 5000);
-    }
-    
-    function hideToast() {
-      document.getElementById('toast').classList.remove('show');
-    }
-    
-    // Create automation
+    // Actions
     function createAutomation() {
-      showToast('success', 'Sucesso!', 'Automação criada com sucesso.');
+      showToast('success', 'Automação criada!', 'Sua automação de recuperação está ativa.');
       showScreen('screen-list');
     }
     
-    // Save automation
-    function saveAutomation() {
-      showToast('success', 'Salvo!', 'Alterações salvas com sucesso.');
-      showScreen('screen-details');
+    function saveChanges() {
+      showToast('success', 'Alterações salvas!', 'A automação foi atualizada com sucesso.');
+      showScreen('screen-detail');
     }
     
-    // Delete automation
     function deleteAutomation() {
-      closeDeleteModal();
-      showToast('success', 'Excluído!', 'Automação excluída com sucesso.');
-      showScreen('screen-empty');
+      hideDeleteModal();
+      showToast('success', 'Automação excluída', 'A automação foi removida com sucesso.');
+      showScreen('screen-list');
     }
+    
+    // Toast
+    function showToast(variant, title, message) {
+      const toast = document.getElementById('toast');
+      toast.className = `toast toast-${variant} show`;
+      toast.querySelector('.toast-title').textContent = title;
+      toast.querySelector('.toast-message').textContent = message;
+      
+      const iconMap = {
+        success: 'check-circle',
+        error: 'x-circle',
+        warning: 'alert-triangle',
+        info: 'info'
+      };
+      
+      const iconElement = toast.querySelector('.toast-icon');
+      iconElement.setAttribute('data-lucide', iconMap[variant] || 'info');
+      lucide.createIcons();
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 5000);
+    }
+    
+    // Tabs
+    document.querySelectorAll('.tabs-trigger').forEach(trigger => {
+      trigger.addEventListener('click', function() {
+        this.parentElement.querySelectorAll('.tabs-trigger').forEach(t => t.setAttribute('data-active', 'false'));
+        this.setAttribute('data-active', 'true');
+      });
+    });
+    
+    // Initial setup
+    updateSelectedCount();
   </script>
 </body>
 </html>
